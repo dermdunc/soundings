@@ -1,0 +1,133 @@
+/* Soundings: shared components for Explore and Play. Colours and type come from tokens.css (exhibit theme).
+   Semantic colours keep their one meaning (product.css header), and never carry meaning alone (owner decision D5). */
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+button { font: inherit; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.plaque { font: 700 .72rem/1.3 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--brass); }
+.muted { color: var(--muted); }
+.wrap { max-width: 82rem; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* --- the place bar: seven words, always visible, the current place marked --- */
+.places { border-bottom: 1px solid var(--rule); background: var(--bg-2); }
+.places ul { display: flex; flex-wrap: wrap; gap: .2rem .3rem; margin: 0 auto; padding: .45rem var(--gutter); list-style: none; max-width: 82rem; }
+.places a { display: inline-block; padding: .42rem .7rem; border: 1px solid transparent; border-radius: 3px; color: var(--ink-2);
+  font: 700 .74rem/1.2 var(--text); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.places a:hover { color: var(--ink); border-color: var(--rule); }
+.places a[aria-current="page"] { color: var(--brass-ink); background: var(--brass); }
+.places a.authority { border-color: var(--brass); color: var(--brass); }
+.places a.authority[aria-current="page"] { color: var(--brass-ink); }
+.places .home { margin-right: .6rem; }
+/* INT-2026-12-13-001 (owner O6): places not built yet are shown, never linked */
+.places .later { display: inline-block; padding: .42rem .7rem; color: var(--ink-3, var(--ink-2)); opacity: .7; cursor: default; }
+.places .later small, .later small { font-size: .78em; font-style: italic; letter-spacing: 0; text-transform: none; }
+.ov-later { opacity: .55; }
+h3.later, strong.later { color: var(--ink-2); }
+@media (max-width: 40rem) { .places a { padding: .5rem .55rem; font-size: .68rem; letter-spacing: .08em; } }
+
+/* --- buttons --- */
+.btn { display: inline-flex; align-items: center; gap: .45rem; padding: .62rem 1rem; border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--panel); color: var(--ink); font-weight: 600; text-decoration: none; text-align: left; line-height: 1.3; }
+.btn:hover { border-color: var(--ink-2); }
+.btn[aria-pressed="true"], .btn.primary { background: var(--brass); color: var(--brass-ink); border-color: var(--brass); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn small { display: block; font-weight: 400; font-size: .82rem; color: inherit; opacity: .85; }
+.btn.choice { display: block; width: 100%; padding: .8rem 1rem; }
+.btn.choice strong { display: block; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* --- the operating view --- */
+.ov { width: 100%; height: auto; display: block; font-family: var(--text); }
+.ov-lane { fill: none; stroke: var(--ink-2); stroke-width: 1.5; opacity: .6; }
+.ov-lane.ov-people, .ov-route.ov-people { stroke: var(--person); }
+.ov-route { fill: none; stroke-width: 1.5; }
+.ov-head { fill: none; }
+.ov-plaque { font: 700 11px/1 var(--text); letter-spacing: .14em; fill: var(--brass); }
+.ov-people-ink { fill: var(--person); }
+.ov-name { font: 600 18px/1 var(--display); fill: var(--ink); }
+.ov-note { font: 400 12px/1.2 var(--text); fill: var(--ink-2); }
+.ov-wall { fill: var(--barred); }
+.ov-dot { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 2 5; }
+.ov-box { fill: var(--panel); stroke: var(--rule); stroke-width: 1.5; }
+.ov-panel { fill: var(--bg); stroke: var(--rule); }
+.ov-panel-wrong { stroke: var(--ink); stroke-dasharray: 3 2; }   /* the bench's wrong answer: incorrect, not harm (owner, 2026-12-13) */
+.ov-panel-record { fill: var(--ink); }
+.ov-bar { fill: var(--muted); }
+.ov-bar-new { fill: var(--held); }
+.ov-person { fill: var(--person); }
+.ov-scope { fill: none; stroke: var(--brass); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.ov-ai { fill: var(--bg-2); stroke: var(--ink-2); stroke-width: 1.2; }
+.ov-ai-ink { font: 600 14px/1 var(--text); fill: var(--ink); }
+.ov-check { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
+.ov-switch { stroke: var(--muted); stroke-dasharray: 3 4; }
+.ov-dial { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.ov-dial-hand { stroke: var(--ink); stroke-width: 1.5; }
+.ov-permit { stroke-width: 1.5; }
+.ov-permit-neutral { fill: var(--panel); stroke: var(--ink-2); stroke-dasharray: 5 4; }
+.ov-permit-in_force { fill: var(--brass); stroke: var(--brass); }
+.ov-permit-restricted { fill: var(--panel); stroke: var(--curtailed); stroke-width: 3; }
+.ov-permit-suspended { fill: var(--panel); stroke: var(--curtailed); stroke-width: 3; stroke-dasharray: 8 4; }
+.ov-permit-ink { fill: var(--ink); }
+.ov-permit-in_force ~ .ov-permit-ink, .ov-permit-in_force ~ text { fill: var(--brass-ink); }
+.ov-place { transition: opacity .3s var(--ease); }
+.ov-off { opacity: .28; }
+.ov-has-lit .ov-place:not(.ov-lit) { opacity: .5; }
+.ov-has-lit .ov-place.ov-on[data-place="authority"] { opacity: 1; }
+.ov-has-lit .ov-lit { opacity: 1; }
+.ov-lit .ov-box, .ov-lit .ov-scope, .ov-lit .ov-check, .ov-lit .ov-permit, .ov-lit .ov-dial { stroke: var(--focus); stroke-width: 3; }
+a.ov-place:focus-visible { outline: none; }
+a.ov-place:focus-visible .ov-box, a.ov-place:focus-visible .ov-scope, a.ov-place:focus-visible .ov-check, a.ov-place:focus-visible .ov-permit, a.ov-place:focus-visible .ov-dial { stroke: var(--focus); stroke-width: 4; }
+a.ov-place:hover .ov-name { fill: var(--brass); }
+.ov-label { font: 600 12px/1 var(--text); fill: var(--ink); }
+.ov-label-well { fill: var(--well); } .ov-label-person { fill: var(--person); } .ov-label-held { fill: var(--held); }
+.ov-label-harm { fill: var(--harm); } .ov-label-curtailed { fill: var(--curtailed); } .ov-label-muted { fill: var(--muted); }
+.ov-flow { fill: none; stroke-width: 3; stroke-linecap: round; }
+.ov-serve { fill: none; stroke: var(--brass); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.ov-label-serve { fill: var(--brass); font-size: 11px; }
+.skip:not(:focus) { opacity: 0; }
+.ov-flow-ai { stroke: var(--well); } .ov-flow-person { stroke: var(--person); } .ov-flow-fault { stroke: var(--held); stroke-dasharray: 6 4; }
+
+/* marks: shape first, colour second (D5) */
+.ov-mk-sent circle { fill: var(--well); }
+.ov-mk-person circle { fill: var(--person); }
+.ov-mk-held circle { fill: none; stroke: var(--held); stroke-width: 2; }
+.ov-mk-wrong .ov-x { fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; }
+.ov-harm-solid { fill: var(--harm); }
+.ov-harm-hatch { stroke: var(--harm-soft); stroke-width: 1; }
+.ov-hatch-line { stroke: var(--harm-soft); stroke-width: 1.6; }
+.ov-cross { stroke: var(--bg); stroke-width: 2; }
+.ov-mk-harm-lesser-ai .ov-cross, .ov-mk-harm-lesser-irreversible-ai .ov-cross { stroke: var(--ink); }
+.ov-harm-ring { fill: none; stroke: var(--harm); stroke-width: 2.2; }   /* harm that cannot be undone: a square red frame */
+.ov-mk-waiting rect { fill: none; stroke: var(--person); stroke-width: 2; }
+.ov-mk-boundary rect { fill: var(--barred); }
+.ov-mk-outside circle { fill: var(--well); }
+.ov-mk-outside .ov-ring { fill: none; stroke: var(--held); stroke-width: 2; stroke-dasharray: 3 2; }
+
+/* a legend line with an inline mark */
+.key { display: inline-flex; align-items: center; gap: .4rem; }
+.key svg { width: 14px; height: 14px; flex: none; overflow: visible; }
+
+/* --- labels for what kind of claim something is --- */
+.kind { display: inline-block; padding: .05rem .4rem; border: 1px solid var(--rule); border-radius: 2px; font: 700 .66rem/1.5 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); vertical-align: .1em; }
+.kind.modelled { color: var(--well); border-color: currentColor; }
+.kind.conceptual { color: var(--ink-2); }
+.kind.illustrative { color: var(--muted); border-style: dashed; }
+.kind.assumed { color: var(--held); border-color: currentColor; }
+
+/* --- cards, strips, tables --- */
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; }
+.card h3 { font-size: 1.15rem; margin: .25rem 0 .4rem; }
+.card p + p { margin-top: .45rem; }
+.facts { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.facts th, .facts td { padding: .42rem .3rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.facts th[scope="col"] { font: 700 .7rem/1.2 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.facts td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; width: 5.5rem; }
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.strip > div { background: var(--bg-2); padding: .9rem 1rem; }
+.strip p { font-size: .93rem; color: var(--ink-2); margin-top: .3rem; }
+.live { min-height: 1.5em; }
+.notice { border-left: 3px solid var(--brass); padding: .5rem .8rem; background: var(--bg-2); color: var(--ink-2); font-size: .92rem; }
+.verbatim::before { content: ''; }
+section[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .ov-place { transition: none; } }

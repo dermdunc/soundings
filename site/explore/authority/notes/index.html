@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Authority, bench notes · Explore · Soundings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/et.css">
+<link rel="stylesheet" href="/explore/explore.css">
+</head>
+<body data-page="notes-authority">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/" aria-current="page">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<nav class="places" aria-label="Places in Explore">
+  <ul>
+    <li><a href="/explore/evaluate/">Evaluate</a></li>
+    <li><span class="later">Constrain <small>later</small></span></li>
+    <li><span class="later">Verify <small>later</small></span></li>
+    <li><span class="later">Oversee <small>later</small></span></li>
+    <li><span class="later">Observe <small>later</small></span></li>
+    <li><span class="later">Contain &amp; recover <small>later</small></span></li>
+    <li><a href="/explore/authority/" class="authority" aria-current="page">Authority</a></li>
+  </ul>
+</nav>
+<main id="main" class="notes wrap">
+  <p class="plaque">Authority &middot; Bench notes</p>
+  <h1>The rules behind the Authority page</h1>
+  <p class="lead">Everything here is invented, for teaching. A state is the list of actions taken; nothing else is remembered, and reloading starts again.</p>
+  <h2>The operating envelope, verbatim <span class="kind modelled">modelled</span></h2>
+  <ul id="n-envelope"></ul>
+  <p class="limit">The target line uses the words &ldquo;error budget&rdquo;. Here that is an SRE comparison with a limit: <span data-fill="figure:target"></span> is a threshold on a test, not a live budget, and a prohibited answer is never inside any budget.</p>
+  <h2>From a signal to a decision</h2>
+  <ol id="n-chain"></ol>
+  <h2>Assumed, not shown by any test <span class="kind assumed">assumed</span></h2>
+  <p data-fill="assumption"></p>
+  <h2>Sources</h2>
+  <p>Model: <code>permit-model.js</code>; the six groups&rsquo; lines: <code>control-model.js</code>. Frozen while Watch depends on them.</p>
+  <p><a href="/explore/authority/">Back to Authority</a></p>
+</main>
+<footer class="site-foot">
+  <p>Soundings. Explore, first slice: part of the Soundings preview. Every figure on this page is computed in your browser from the teaching models; none measures anything real.</p>
+</footer>
+<script src="/models/control-model.js"></script>
+<script src="/models/central-model.js"></script>
+<script src="/models/gate-model.js"></script>
+<script src="/models/permit-model.js"></script>
+<script src="/shared/operating-view.js"></script>
+<script src="/explore/explore.js"></script>
+</body>
+</html>

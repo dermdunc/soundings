@@ -1,0 +1,4 @@
+/* Placeholder routes, local review only. */
+.stub { max-width: var(--measure); margin: 0 auto; padding: 3rem var(--gutter); }
+.stub h1 { font: 600 2rem/1.15 var(--display); margin: .4rem 0 1rem; }
+.stub p { color: var(--ink-2); }

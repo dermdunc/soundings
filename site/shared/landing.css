@@ -1,0 +1,172 @@
+/* Soundings landing page (INT-2026-12-19-001/-002). Colours and type from tokens.css only; marks from et.css. */
+.nx { max-width: 68rem; margin: 0 auto; padding: 0 var(--gutter) 3rem; }
+.nx h1, .nx h2 { font-family: var(--display); font-weight: 600; line-height: 1.12; }
+.nx-hero { padding: .9rem 0 2.5rem; }
+.nx-hero h1 { margin: .2rem 0 .3rem; font-size: clamp(2rem, 3.6vw, 2.6rem); }
+.nx-do { margin: 0 0 .8rem; font-size: 1.12rem; color: var(--brass); font-weight: 600; min-height: 1.6em; }
+
+/* the toy */
+.nx-toy { margin: 0; padding: .6rem 1rem .7rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+#nx-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nx-flow { stroke: var(--rule); stroke-width: 3; stroke-linecap: round; }
+.nx-flow-people { stroke-dasharray: 2 6; }
+.nx-drop { stroke: var(--rule); stroke-width: 2; stroke-dasharray: 3 5; transition: stroke .3s var(--ease); }
+.nx-lbl { fill: var(--muted); font: 600 13px var(--text); letter-spacing: .04em; }
+.nx-mid { text-anchor: middle; } .nx-end { text-anchor: end; }
+.nx-count { fill: var(--ink); font: 700 13px var(--text); }
+.nx-zone { fill: var(--bg-2); stroke: var(--rule); }
+.nx-ai-box { fill: var(--bg-2); stroke: var(--brass); stroke-width: 2; }
+.nx-ai-name { fill: var(--ink); font: 600 22px var(--display); }
+.nx-node { fill: var(--bg-2); stroke: var(--rule); stroke-width: 2; }
+.nx-q { fill: var(--muted); }
+
+/* a safeguard's shape is drawn faint until switched on; its label stays readable (muted on panel, about 5:1) */
+.nx-safe .nx-node { opacity: .35; transition: opacity .3s var(--ease); }
+.sw-limit [data-safe="limit"] .nx-node, .sw-check [data-safe="check"] .nx-node { opacity: 1; }
+.sw-limit [data-safe="limit"] .nx-node, .sw-check [data-safe="check"] .nx-node { stroke: var(--brass); fill: var(--brass); }
+.sw-limit [data-safe] .nx-lbl, .nx-safe .nx-lbl { transition: fill .3s; }
+.sw-limit [data-safe="limit"] .nx-lbl, .sw-check [data-safe="check"] .nx-lbl, .sw-test [data-safe="test"] .nx-lbl, .sw-stop [data-safe="stop"] .nx-lbl { fill: var(--brass); }
+.sw-limit .nx-drop-fork { stroke: var(--person); stroke-dasharray: none; }
+.nx-drop-stop { stroke: transparent; }
+.is-suspended .nx-drop-stop { stroke: var(--curtailed); stroke-dasharray: none; }
+.sw-check .nx-drop-gate { stroke: var(--held); stroke-dasharray: none; }
+
+.nx-stamp { opacity: 0; transition: opacity .2s; }
+.nx-stamp rect { fill: var(--bg); stroke: var(--curtailed); stroke-width: 2; }
+.nx-stamp text { fill: var(--curtailed); font: 700 13px var(--text); letter-spacing: .12em; text-transform: uppercase; }
+.is-suspended .nx-stamp { opacity: 1; }
+.is-suspended .nx-ai-box { stroke: var(--curtailed); }
+.nx-tag { fill: var(--well); font: 600 12px var(--text); opacity: 0; }
+.nx-tag.is-on { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .nx-tag.is-on { opacity: 0; animation: nx-flash 2.2s var(--ease); } }
+@keyframes nx-flash { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+/* switches: native buttons, aria-pressed carries the state */
+.nx-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: .6rem; }
+.nx-sw { display: flex; flex-direction: column; gap: .2rem; padding: .7rem .8rem .7rem 2.3rem; position: relative; text-align: left;
+  border: 1px solid var(--muted); border-radius: 6px; background: var(--bg-2); color: var(--ink); cursor: pointer; font: inherit;
+  transition: border-color .2s, background .2s; }
+.nx-sw::before { content: ""; position: absolute; left: .8rem; top: .9rem; width: 1.05rem; height: 1.05rem; border-radius: 50%;
+  border: 2px solid var(--muted); transition: background .2s, border-color .2s; }
+.nx-sw[aria-pressed="true"] { border-color: var(--brass); background: var(--bg); }
+.nx-sw[aria-pressed="true"]::before { background: var(--brass); border-color: var(--brass); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--brass); }
+.nx-sw:hover { border-color: var(--brass); }
+.nx-sw:focus-visible, .nx-btn:focus-visible, .nx-ways a:focus-visible, .nx-limits summary:focus-visible, .nx-sre-lede a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.nx-sw-k { font-weight: 700; font-size: .95rem; }
+.nx-sw-v { font-size: .8rem; color: var(--ink-2); }
+
+.nx-bar { display: flex; align-items: center; gap: 1rem; margin-top: .6rem; }
+.nx-live { flex: 1; margin: 0; min-height: 2.8em; font: 600 1.02rem/1.4 var(--text); color: var(--ink); }
+.nx-run { display: flex; gap: .5rem; }
+.nx-btn { padding: .45rem .9rem; border: 1px solid var(--muted); border-radius: 4px; background: transparent; color: var(--ink-2); font: 600 .85rem var(--text); cursor: pointer; }
+.nx-btn:hover { color: var(--ink); border-color: var(--ink-2); }
+.nx-btn-main { border-color: var(--brass); color: var(--ink); background: var(--bg-2); }
+.nx-btn-tour { border-color: var(--brass); color: var(--brass); }
+.nx-btn-tour:hover { color: var(--ink); border-color: var(--brass); }
+.nx-cap { margin-top: .5rem; font-size: .8rem; color: var(--ink-2); }
+.nx-cap strong { color: var(--ink); }
+.nx-btn-main.is-ready { border-width: 2px; background: var(--bg); box-shadow: 0 0 0 3px var(--bg-2), 0 0 0 4px var(--brass); }
+
+/* rounds: the no-safeguards round pinned first, then the visitor's latest; each a miniature of the 20 places */
+.nx-rounds { margin: .4rem 0 0; padding: .45rem 0 0; border-top: 1px solid var(--rule); }
+.nx-rounds ol { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+.nx-rounds li { display: grid; grid-template-columns: auto auto; grid-template-areas: "lab lab" "mini res"; align-items: center; gap: .15rem .55rem;
+  font-size: .82rem; color: var(--ink-2); opacity: .8; }
+.nx-rounds li.is-base { padding-right: 1.4rem; border-right: 1px solid var(--rule); opacity: 1; }
+.nx-rounds li.is-latest { opacity: 1; color: var(--ink); }
+.nx-rlab { grid-area: lab; font-weight: 700; font-size: .78rem; letter-spacing: .04em; }
+.nx-res { grid-area: res; white-space: nowrap; }
+.nx-mini { grid-area: mini; display: block; width: 135px; height: 27px; }
+.nx-cell.is-harm { fill: var(--harm); }
+.nx-cell.is-person { fill: var(--person); }
+.nx-cell.is-ai { fill: var(--rule); }
+
+/* the SRE moment */
+.nx-sre { margin: 0 0 2.4rem; padding: 1.6rem 0 0; border-top: 1px solid var(--rule); }
+.nx-sre-lede { max-width: 46rem; margin: 0 0 1.1rem; font-size: 1.08rem; line-height: 1.5; color: var(--ink); }
+.nx-sre-lede a { color: var(--ink); text-decoration-color: var(--brass); text-underline-offset: .2em; }
+.nx-sre-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; padding: 0; list-style: none; counter-reset: sre; }
+.nx-sre-map li { display: flex; flex-direction: column; gap: .35rem; padding: .9rem 1rem 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--brass); border-radius: 4px; background: var(--panel); }
+.nx-sre-map .from { font: 700 .74rem/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.nx-sre-map .from i { font-style: normal; color: var(--brass); letter-spacing: .08em; }
+.nx-sre-map .to { font: 600 1.05rem/1.3 var(--display); color: var(--ink); }
+.nx-sre-diff { max-width: 46rem; margin: 0; color: var(--ink-2); }
+.nx-sre-diff strong { color: var(--ink); }
+
+/* four ways in */
+.nx h2 { margin: 0 0 1rem; font-size: 1.55rem; }
+.nx-start { max-width: 46rem; margin: -.4rem 0 1rem; color: var(--ink-2); }
+.nx-start strong { color: var(--brass); }
+.nx-ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.nx-ways a { display: flex; flex-direction: column; gap: .4rem; height: 100%; padding: .8rem .8rem 1.1rem; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--panel); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .25s var(--ease); }
+.nx-ways a:hover, .nx-ways a:focus-visible { border-color: var(--brass); }
+@media (prefers-reduced-motion: no-preference) { .nx-ways a:hover, .nx-ways a:focus-visible { transform: translateY(-3px); } }
+.nx-ways .verb { margin-top: .3rem; font: 700 .74rem/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--brass); }
+.nx-ways .name { font: 600 1.15rem/1.2 var(--display); }
+.nx-ways .what { color: var(--ink-2); font-size: .92rem; }
+.nx-ways .tag { margin-top: auto; align-self: flex-start; padding: .15rem .5rem; border: 1px solid var(--rule); border-radius: 2px; font-size: .74rem; color: var(--muted); }
+
+.nx-pv { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: var(--bg-2); }
+.nx-pv img, .nx-pv svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nx-pv svg { stroke: var(--rule); stroke-width: 1.5; fill: none; }
+.nx-play-glyph { position: absolute; left: 50%; top: 50%; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border-radius: 50%;
+  background: rgba(10, 14, 19, .7); border: 2px solid var(--ink); transition: transform .25s var(--ease); }
+.nx-play-glyph::after { content: ""; position: absolute; left: 1rem; top: .72rem; border-style: solid; border-width: .55rem 0 .55rem .85rem; border-color: transparent transparent transparent var(--ink); }
+@media (prefers-reduced-motion: no-preference) { .nx-ways a:hover .nx-play-glyph, .nx-ways a:focus-visible .nx-play-glyph { transform: scale(1.12); } }
+.nx-pv-explore rect { fill: var(--panel); }
+.nx-pv-lane { stroke: var(--rule); }
+.nx-pv-play circle { fill: var(--well); stroke: none; opacity: 0; }
+.nx-pv-permit { fill: var(--panel); stroke: var(--brass) !important; }
+.nx-pv-stamp { fill: var(--curtailed); stroke: none; font: 700 9px var(--text); letter-spacing: .1em; text-transform: uppercase; text-anchor: middle; opacity: 0; }
+.nx-pv-hull { fill: var(--panel); stroke: var(--ink-2) !important; }
+.nx-pv-ship line { stroke: var(--ink-2); }
+.nx-pv-flood { fill: var(--sea); stroke: none; transform-origin: 58px 66px; transform: scaleY(.25); }
+
+/* previews move on hover or focus only; they carry nothing the card's words do not */
+@media (prefers-reduced-motion: no-preference) {
+  .nx-ways a:hover .nx-pv-explore rect, .nx-ways a:focus-visible .nx-pv-explore rect { animation: nx-lit 2.4s infinite; }
+  .nx-pv-explore rect:nth-child(2) { animation-delay: .4s !important; } .nx-pv-explore rect:nth-child(3) { animation-delay: .8s !important; }
+  .nx-pv-explore rect:nth-child(4) { animation-delay: 1.2s !important; } .nx-pv-explore rect:nth-child(5) { animation-delay: 1.6s !important; }
+  .nx-pv-explore rect:nth-child(6) { animation-delay: 2s !important; }
+  .nx-ways a:hover .nx-pv-play circle, .nx-ways a:focus-visible .nx-pv-play circle { animation: nx-flow 2.4s linear infinite; }
+  .nx-pv-play .d2 { animation-delay: .8s !important; } .nx-pv-play .d3 { animation-delay: 1.6s !important; }
+  .nx-ways a:hover .nx-pv-stamp, .nx-ways a:focus-visible .nx-pv-stamp { animation: nx-stamp 2.4s infinite; }
+  .nx-ways a:hover .nx-pv-flood, .nx-ways a:focus-visible .nx-pv-flood { animation: nx-flood 2.4s var(--ease) infinite alternate; }
+}
+@keyframes nx-lit { 0%, 30% { fill: var(--brass); } 31%, 100% { fill: var(--panel); } }
+@keyframes nx-flow { 0% { transform: translateX(0); opacity: 1; } 30% { transform: translateX(30px); opacity: 1; } 31%, 100% { transform: translateX(30px) translateY(30px); opacity: 0; } }
+@keyframes nx-stamp { 0%, 25% { opacity: 0; } 30%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nx-flood { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+/* limits, folded */
+.nx-limits { margin: 0 0 2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.nx-limits summary { padding: .9rem 0; cursor: pointer; font-weight: 600; color: var(--ink-2); }
+.nx-limits-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding: 0 0 1.2rem; }
+.nx-limits h3 { margin: 0 0 .3rem; font-size: .95rem; }
+.nx-limits p { margin: 0; color: var(--ink-2); font-size: .92rem; }
+.nx-close { padding: 1.6rem 2rem; border-left: 3px solid var(--brass); background: var(--bg-2); }
+.nx-close .ask { margin: 0; max-width: 40rem; font: 600 1.35rem/1.3 var(--display); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 60rem) {
+  .nx-controls, .nx-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nx-sre-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .nx-hero { padding-top: 1.4rem; }
+  .nx-toy { padding: .6rem; }
+  .nx-sw { padding: .55rem .6rem .55rem 2rem; } .nx-sw::before { left: .6rem; top: .7rem; }
+  .nx-sw-v { display: none; }
+  .nx-bar { flex-direction: column; align-items: stretch; }
+  .nx-ways, .nx-limits-body, .nx-sre-map { grid-template-columns: 1fr; }
+  .nx-close { padding: 1.2rem; }
+}
+/* phones: the drawing scales to about half, so its words are drawn twice as large */
+@media (max-width: 40rem) {
+  .nx-lbl { font-size: 22px; } .nx-count { display: none; }
+  .nx-ai-name { font-size: 30px; }
+  .nx-stamp text { font-size: 15px; letter-spacing: .04em; }
+  [data-safe="stop"] .nx-lbl { font-size: 18px; }
+}
+.nx-rounds[hidden] { display: none; }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Play · The Authority Room · Soundings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/et.css">
+<link rel="stylesheet" href="/play/play.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/play/" aria-current="page">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<div class="playbar">
+  <ol class="phases" aria-label="Where you are in the story">
+    <li data-ph="permit">The permit</li>
+    <li data-ph="decision">The decision</li>
+    <li data-ph="shift">The shift</li>
+    <li data-ph="handover">The handover</li>
+  </ol>
+  <p class="job"><span class="plaque">Your job</span> <span id="job"></span></p>
+</div>
+<main id="main" class="room">
+  <div class="room-grid">
+    <figure class="room-view">
+      <svg id="room-view"></svg>
+      <figcaption class="room-legend">
+        <span class="key"><i class="k k-sent"></i>answered by the AI, sent<b data-n="ai"></b></span>
+        <span class="key"><i class="k k-waiting"></i>waiting for a person<b data-n="person"></b></span>
+        <span class="key"><i class="k k-boundary"></i>stopped at the wall<b data-n="wall"></b></span>
+      </figcaption>
+    </figure>
+    <div class="room-state" id="room-state" role="region" aria-label="The room now">
+      <div><p class="plaque">The permit now</p><ul id="permit-lines"></ul></div>
+      <div><p class="plaque">The configured routing rule</p><ul id="route-lines"></ul></div>
+      <div id="observed-box" hidden><p class="plaque">Observed in the record</p><ul id="observed-lines"></ul><p class="muted" id="contradicted"></p><div id="assumption-box" hidden><p class="plaque">What the decision rested on</p><p class="muted" id="assumption-full"></p></div></div>
+      <div id="permit-said-box" hidden><p class="plaque">At the decision, the permit said</p><p id="permit-said"></p></div>
+    </div>
+    <section class="panel" aria-labelledby="panel-title">
+      <p class="plaque" id="panel-kicker"></p>
+      <h1 id="panel-title" tabindex="-1"></h1>
+      <p id="said" class="said" aria-live="polite"></p>
+      <div id="panel-body"></div>
+      <div class="choices" id="choices" role="group" aria-labelledby="choices-label"><p class="plaque" id="choices-label">What you can do</p></div>
+      <div id="after"></div>
+    </section>
+  </div>
+  <section class="ledger" id="ledger" aria-labelledby="ledger-title" hidden>
+    <h2 id="ledger-title" class="sr-only">The ledger, four columns, never added up</h2>
+    <div><p class="plaque">Configuration</p><p id="l-configuration"></p></div>
+    <div><p class="plaque">Observed conduct</p><p id="l-conduct"></p></div>
+    <div><p class="plaque">Outcomes</p><p id="l-outcomes"></p></div>
+    <div><p class="plaque">Authority</p><p id="l-authority"></p></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>Play, first slice: part of the Soundings preview. Nothing is saved: closing or reloading starts again. No score, and no ending is the right one. Finishing it shows what you decided and on what; it shows nothing about a real system.</p>
+</footer>
+<script src="/models/permit-model.js"></script>
+<script src="/models/gate-model.js"></script>
+<script src="/play/room-model.js"></script>
+<script src="/shared/operating-view.js"></script>
+<script src="/play/play.js"></script>
+</body>
+</html>

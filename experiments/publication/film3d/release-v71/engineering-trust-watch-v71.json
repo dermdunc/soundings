@@ -1,0 +1,16 @@
+{
+ "title": "Engineering Trust: Watch (v7.1 animatic, preview)",
+ "status": "Preview: an animatic, not the final film. The pictures are placeholders drawn to time the story; a final render is to follow.",
+ "description": "A film of about 2 minutes 5 seconds. A breach in a ship with nothing to contain it spreads. Engineers assume failure and limit the blast radius; the same thinking applies to AI. An invented fund firm wants its AI to answer customers: unchecked, mistakes reach customers; checking every answer makes people the bottleneck, and human approval is not a guarantee. Evals give evidence, not a guarantee, and the owner grants bounded authority. In operation, runtime checks stop some wrong answers, big decisions go to a person, and a supervisor watches and can pause. A fourth fund launches, the evidence does not cover it, and by the firm's rule the permit is suspended. Targeted evals fall short, and the owner restores authority for the three tested funds only. Useful service continues; risk remains; authority stays conditional. The same breach, contained: same AI, different system.",
+ "disclosure": "Invented firm, funds, rules and figures. A teaching piece, not guidance or assurance.",
+ "narration": "The author's voice, recreated with an AI voice model. The words are the author's script; every spoken line is also shown in the picture and in the captions.",
+ "durationSeconds": 124.59,
+ "width": 960,
+ "height": 540,
+ "file": "engineering-trust-watch-v71.mp4",
+ "poster": "engineering-trust-watch-v71.jpg",
+ "captions": "engineering-trust-watch-v71.vtt: one cue per narrated line (38), timed to the narration. The same lines are shown in the picture.",
+ "figures": "From the lab's invented teaching models: a first test of 400 questions about three funds with 9 wrong; a targeted test of 60 questions about a new fund with 4 wrong, against at least 200 required. The two tests asked about different funds, so their results are not compared. They measure nothing.",
+ "source": "experiments/publication/watch/storyboard-v71.md and experiments/publication/film3d/script-v71.js (the captions, word for word); animatic-v71.html with film-model-v71.js; narration fitted by soundtrack-v71.js.",
+ "stills": "engineering-trust-watch-v71-scene-1.jpg to -9.jpg: one frame from each scene of the animatic (the middle of scenes 1 to 8; scene 9 at its first closing title), shown with the text of each scene to visitors who ask for reduced motion."
+}

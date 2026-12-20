@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Interactive experiences about responsible AI: anticipating failure, evaluating behaviour, constraining authority, containing consequences and keeping people accountable. Everything in them is invented.">
+<title>The safeguards toy · Soundings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/et.css">
+<link rel="stylesheet" href="/shared/landing.css">
+</head>
+<body>
+<!-- The safeguards toy (INT-2026-12-19-001/-002), the front page until the gateway took / (owner, 2026-12-20). -->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<main id="main" class="nx">
+  <section class="nx-hero" aria-labelledby="hero-h">
+    <p class="kicker">Soundings · preview</p>
+    <h1 id="hero-h">AI will get things wrong. What matters is what happens next.</h1>
+    <p class="nx-do" id="nx-do">Switch a safeguard on. Watch the next wrong answer.</p>
+
+    <figure class="nx-toy" id="nx-toy" aria-labelledby="nx-toy-cap">
+      <svg id="nx-svg" viewBox="0 40 720 216" role="img" aria-labelledby="nx-svg-t nx-svg-d">
+        <title id="nx-svg-t">An invented AI answering questions</title>
+        <desc id="nx-svg-d">Questions flow through the AI to customers; those a person handles drop to the people below. The line under the drawing says what happens.</desc>
+      </svg>
+      <div class="nx-controls" role="group" aria-label="Safeguards">
+        <button type="button" class="nx-sw" data-sw="test" aria-pressed="false" aria-describedby="nx-d-test"><span class="nx-sw-k">Test it first</span><span class="nx-sw-v" id="nx-d-test">fixes faults you knew to look for</span></button>
+        <button type="button" class="nx-sw" data-sw="check" aria-pressed="false" aria-describedby="nx-d-check"><span class="nx-sw-k">Check each answer</span><span class="nx-sw-v" id="nx-d-check">holds some wrong answers, and a right one</span></button>
+        <button type="button" class="nx-sw" data-sw="limit" aria-pressed="false" aria-describedby="nx-d-limit"><span class="nx-sw-k">Limit what it may do</span><span class="nx-sw-v" id="nx-d-limit">risky questions go to a person, right or wrong</span></button>
+        <button type="button" class="nx-sw" data-sw="stop" aria-pressed="false" aria-describedby="nx-d-stop"><span class="nx-sw-k">Stop it fast</span><span class="nx-sw-v" id="nx-d-stop">after harm, people cover while it is repaired</span></button>
+      </div>
+      <div class="nx-bar">
+        <p class="nx-live" id="nx-live" aria-live="polite"></p>
+        <div class="nx-run">
+          <button type="button" id="nx-tour" class="nx-btn nx-btn-tour">Show me</button>
+          <button type="button" id="nx-play" class="nx-btn" hidden>Pause</button>
+          <button type="button" id="nx-step" class="nx-btn" hidden>Step</button>
+          <button type="button" id="nx-again" class="nx-btn nx-btn-main" hidden>Run again</button>
+        </div>
+      </div>
+      <div class="nx-rounds" id="nx-rounds" hidden><ol aria-label="Rounds: no safeguards first, then yours, latest first"></ol></div>
+      <figcaption id="nx-toy-cap" class="nx-cap"><strong>Invented illustration,</strong> not a measured rate: the same 20 questions every round; faults found in use are repaired only during a stop.</figcaption>
+    </figure>
+  </section>
+
+  <section class="nx-sre" aria-labelledby="sre-h">
+    <h2 id="sre-h">The SRE moment for agentic engineering</h2>
+    <p class="nx-sre-lede"><a href="https://sre.google/sre-book/embracing-risk/" rel="noopener">Site reliability engineering</a> starts from a plain stance: systems fail, so engineer for failure. AI that acts for customers needs the same. Responsible AI isn&rsquo;t about guaranteeing that AI never fails.</p>
+    <ol class="nx-sre-map" aria-label="Reliability engineering ideas, and what they mean for AI">
+      <li><span class="from">Error budget <i>(no switch)</i></span><span class="to">Agree a rate of wrong answers per period, and what is never allowed; measure; slow when spent.</span></li>
+      <li><span class="from">Monitoring <i>(Check)</i></span><span class="to">Check answers as they go, and watch for harm after.</span></li>
+      <li><span class="from">Blast radius <i>(Limit)</i></span><span class="to">Limit what the AI may do alone.</span></li>
+      <li><span class="from">Kill switch <i>(Stop)</i></span><span class="to">Stop it fast; people cover while it is fixed.</span></li>
+    </ol>
+    <p class="nx-sre-diff"><strong>The hard part:</strong> a wrong answer can look normal, so it may surface only after harm.</p>
+  </section>
+
+  <section aria-labelledby="ways-h">
+    <h2 id="ways-h">Four ways in</h2>
+    <p class="nx-start"><strong>Start here.</strong> Short on time: Watch, then Play. For the full argument: Explore, then the Assurance walkthrough.</p>
+    <ul class="nx-ways">
+      <li><a href="/watch/">
+        <span class="nx-pv nx-pv-watch"><img src="/watch/poster-fallback.jpg" alt="" width="640" height="360" loading="lazy"><span class="nx-play-glyph" aria-hidden="true"></span></span>
+        <span class="verb">Watch</span><span class="name">The same AI, in different systems</span><span class="what">A short narrated film.</span><span class="tag">Preview animatic · about 2 min</span></a></li>
+      <li><a href="/explore/">
+        <span class="nx-pv" aria-hidden="true"><svg viewBox="0 0 160 90" class="nx-pv-explore"><rect x="12" y="12" width="40" height="26" rx="3"/><rect x="60" y="12" width="40" height="26" rx="3"/><rect x="108" y="12" width="40" height="26" rx="3"/><rect x="12" y="52" width="40" height="26" rx="3"/><rect x="60" y="52" width="40" height="26" rx="3"/><rect x="108" y="52" width="40" height="26" rx="3"/></svg></span>
+        <span class="verb">Explore</span><span class="name">The architecture</span><span class="what">Each safeguard, one place at a time.</span><span class="tag">First slice · two of seven places</span></a></li>
+      <li><a href="/play/">
+        <span class="nx-pv" aria-hidden="true"><svg viewBox="0 0 160 90" class="nx-pv-play"><line x1="10" y1="38" x2="150" y2="38" class="nx-pv-lane"/><circle cx="20" cy="38" r="5" class="d1"/><circle cx="20" cy="38" r="5" class="d2"/><circle cx="20" cy="38" r="5" class="d3"/><rect x="52" y="22" width="56" height="32" rx="3" class="nx-pv-permit"/><text x="80" y="43" class="nx-pv-stamp">Suspended</text></svg></span>
+        <span class="verb">Play</span><span class="name">The Authority Room</span><span class="what">You decide what the AI may do.</span><span class="tag">First slice · one story, three endings</span></a></li>
+      <li><a href="/assurance/">
+        <span class="nx-pv" aria-hidden="true"><svg viewBox="0 0 160 90" class="nx-pv-ship"><path d="M14 30 H146 L134 70 H26 Z" class="nx-pv-hull"/><rect x="47" y="40" width="22" height="26" class="nx-pv-flood"/><line x1="47" y1="30" x2="47" y2="70"/><line x1="69" y1="30" x2="69" y2="70"/><line x1="91" y1="30" x2="91" y2="70"/><line x1="113" y1="30" x2="113" y2="70"/></svg></span>
+        <span class="verb">Walk through</span><span class="name">Assurance, for leaders</span><span class="what">One failure, the safeguards, the risk that remains.</span><span class="tag">Exploratory · eight parts</span></a></li>
+    </ul>
+  </section>
+
+  <details class="nx-limits">
+    <summary>What these can and cannot show</summary>
+    <div class="nx-limits-body">
+      <div><h3>What they can show</h3><p>Why fewer errors is not no harm, and what each safeguard costs.</p></div>
+      <div><h3>What they cannot show</h3><p>Real failure rates, how real controls perform, or what regulators require.</p></div>
+      <div><h3>Still unproven</h3><p>Whether visitors understand: no sessions with real people yet. <a href="/methodology/">How this was made</a></p></div>
+    </div>
+  </details>
+
+  <section class="nx-close" aria-labelledby="close-h">
+    <h2 id="close-h" class="sr-only">Takeaway</h2>
+    <p class="ask">Before you accept an AI risk, what evidence would you need to see?</p>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>Soundings: engineering trust in AI. A preview; a teaching piece, architect-orchestrated and agent-built; every firm, fund, rule and figure is invented. The pages use no analytics and no cookies; the Assurance walkthrough keeps your choices in your own browser for this visit only. Want to be questioned on it instead? <a href="/socrates/">Socrates</a>, an alpha, experimental tutor for Claude.</p>
+</footer>
+<script src="/shared/operating-view.js"></script>
+<script src="/shared/landing-toy.js"></script>
+</body>
+</html>

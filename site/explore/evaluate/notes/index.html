@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evaluate, bench notes · Explore · Soundings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/et.css">
+<link rel="stylesheet" href="/explore/explore.css">
+</head>
+<body data-page="notes-evaluate">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/" aria-current="page">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<nav class="places" aria-label="Places in Explore">
+  <ul>
+    <li><a href="/explore/evaluate/" aria-current="page">Evaluate</a></li>
+    <li><span class="later">Constrain <small>later</small></span></li>
+    <li><span class="later">Verify <small>later</small></span></li>
+    <li><span class="later">Oversee <small>later</small></span></li>
+    <li><span class="later">Observe <small>later</small></span></li>
+    <li><span class="later">Contain &amp; recover <small>later</small></span></li>
+    <li><a href="/explore/authority/" class="authority">Authority</a></li>
+  </ul>
+</nav>
+<main id="main" class="notes wrap">
+  <p class="plaque">Evaluate &middot; Bench notes</p>
+  <h1>The rules behind the Evaluate page</h1>
+  <p class="lead">Everything here is invented, for teaching. The figures are read from the teaching models in your browser.</p>
+  <h2>Modelled <span class="kind modelled">modelled</span></h2>
+  <dl class="defs">
+    <dt>The first test</dt><dd id="n-first"></dd>
+    <dt>The new fund&rsquo;s test</dt><dd id="n-new"></dd>
+    <dt>The acceptance threshold</dt><dd id="n-target"></dd>
+    <dt>The rule</dt><dd>A test is within when it has enough questions and no more wrong than the threshold allows. Both must hold. The two tests asked about different funds and are never compared with each other.</dd>
+    <dt>The close-up</dt><dd id="n-sheet"></dd>
+  </dl>
+  <h2>Conceptual <span class="kind conceptual">conceptual</span></h2>
+  <ul><li>The reference, independence and expected-behaviour presses: explained, not simulated.</li><li>Online and regression evals: named, not simulated. The permit&rsquo;s decision assumes the regression result.</li></ul>
+  <h2>The group&rsquo;s examples, verbatim from the control model</h2>
+  <ul id="n-examples"></ul>
+  <h2>Sources</h2>
+  <p>Models: <code>gate-model.js</code> (the close-up), <code>permit-model.js</code> (the tests, the threshold), <code>control-model.js</code> (the group). Frozen while Watch depends on them: <code>docs/design/ET-explore-play/model-freeze.md</code>. The SRE comparison: Google SRE book, ch. 4 (service level objectives), as in the shared context pack.</p>
+  <p><a href="/explore/evaluate/">Back to Evaluate</a></p>
+</main>
+<footer class="site-foot">
+  <p>Soundings. Explore, first slice: part of the Soundings preview. Every figure on this page is computed in your browser from the teaching models; none measures anything real.</p>
+</footer>
+<script src="/models/control-model.js"></script>
+<script src="/models/central-model.js"></script>
+<script src="/models/gate-model.js"></script>
+<script src="/models/permit-model.js"></script>
+<script src="/shared/operating-view.js"></script>
+<script src="/explore/explore.js"></script>
+</body>
+</html>

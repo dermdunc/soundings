@@ -1,0 +1,1003 @@
+# Parent: Engineering Trust long-form piece, this branch after review REV-0034 and its checks (REV-0035, REV-0036), rendered with every fold opened
+
+# Page banner
+
+Teaching simulation.
+Every ship, firm, request and count here is invented. It is a picture of an idea: not naval architecture, not a test result, not a finding about real controls.
+Back to the start
+
+ONE · THE RELIABILITY ENGINEER'S STARTING POINT
+
+A ship is built to keep the sea out. She is also built for the day it gets in.
+
+Site Reliability Engineering (SRE) does not promise that nothing will fail. It decides how far a failure may spread. The same thinking applies to AI.
+
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+Assume something will fail, and decide in advance how far one failure may spread.
+SRE: Blast-radius reduction
+Door between the crate hold and the drum hold
+Door between the drum hold and the sack hold
+Door between the sack hold and the crew quarters
+Door between the crew quarters and the engine room
+FOREPEAK · NO DOOR
+CRATE HOLD
+DRUM HOLD
+SACK HOLD
+CREW QUARTERS
+ENGINE ROOM
+LET THE SEA IN
+
+Four doors. Press one to shut it, and again to open it. Set them, then let the sea in. Nothing starts until you do.
+
+Dry. When the sea is let in, a breach opens in the crate hold, below the waterline.
+
+THE SAME HULL, A DIFFERENT CARGO
+
+Keep the hull. Change what she carries.
+FOREPEAK · NO DOOR
+PERSONAL ADVICE · A WALL, NO DOOR
+CRATE HOLD
+SENT TO A PERSON
+DRUM HOLD
+HELD, UNANSWERED
+SACK HOLD
+LIMITED
+CREW QUARTERS
+NOTICED AFTER
+ENGINE ROOM
+SENT, WITH NOTHING TO LIMIT IT
+
+Picture her with water in three holds. What came in through the breach was water.
+
+Now what comes in is customer requests, and the AI's mistakes are the breach. One wall has no door: by this invented firm's policy, personal advice always goes to a person. Each mark is one request.
+
+TWO · THE CONTROL MODEL
+
+What would need to be true before we let this AI act on its own?
+
+Six groups of controls answer it together. On the bridge, at the centre, is the decision they serve: authority to act.
+
+Evaluate
+TESTING BEFORE
+RELEASE
+Constrain
+BLAST-RADIUS
+REDUCTION
+Verify
+FAIL FAST
+Oversee
+APPROVAL AND
+ON-CALL
+Observe
+OBSERVABILITY
+Contain &
+recover
+INCIDENT
+RESPONSE
+Authority
+the decision the six serve
+Not a sequence: these controls work side by side, all through a system's life. A lit lamp means you have explored that idea in this piece. It says nothing about whether a control works.
+
+Select any part of the ship to open it. The map returns in every part that follows.
+
+Where the analogy breaks
+An error budget prices failures a service can tolerate. A prohibited answer is not in the budget at all: no target makes it acceptable, and no number spends it.
+Some harm cannot be undone. A rollback restores the system, not what a customer was told or did.
+A crashed service says it is down. A wrong answer looks like a right one, so finding it has to be designed in.
+Choosing the target, and what is left over, is a decision someone owns. The engineering does not make it.
+
+THREE · EVALUATE, AND FAIL FAST
+
+Four kinds of evidence. None of them is enough alone.
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+Before it acts alone, there must be evidence it does the job, checks on each answer, and a way to find out when either stops being true.
+SRE: Testing before release, failing fast, monitoring
+
+Evaluations (evals) test how well the AI does the job: offline before release, online on live work, and regression after any change. Runtime verification is different: a check on one answer before it goes out, not an eval of the model.
+
+BEFORE RELEASE
+
+Offline evals
+
+EVALUATE
+SRE: TESTING BEFORE RELEASE
+
+Across a representative set of cases, how well does it do the job?
+
+DOES NOT GUARANTEE
+That any single future answer is right, or that a kind of case nobody put in the set is handled.
+The evidence it gives, and its part in authority
+
+How it handled the kinds of case in the test set, under the policy and data of the day.
+
+Evidence for a decision to let it act alone. It does not grant that authority.
+
+EACH ANSWER, BEFORE IT GOES OUT
+
+Runtime verification
+
+VERIFY
+SRE: FAIL FAST
+
+Is this answer right, by the checks we can run now?
+
+DOES NOT GUARANTEE
+Anything the checks do not look for. Checks that read the same wrong source agree with it. It is a check on one answer, not an eval of the model. Neither it nor a person's approval replaces representative evals: both see one case at a time.
+The evidence it gives, and its part in authority
+
+For one answer: whether it matches trusted sources, current documents and the rules. If not, it stops early, and the request can go to a person instead.
+
+Informs the decision on one case: send, stop or refer. It does not decide whether the AI should be acting at all.
+
+IN OPERATION
+
+Online evals
+
+EVALUATE
+OBSERVE
+SRE: OBSERVABILITY AND MONITORING
+
+Is it still doing the job, on real work, as conditions change?
+
+DOES NOT GUARANTEE
+That a problem is found before some customers are affected. A sample can find a pattern, or miss it entirely, and finding it does not stop it.
+The evidence it gives, and its part in authority
+
+How samples of live answers turn out, and whether that is drifting from what was evaluated before release.
+
+Evidence that the grounds for authority still hold, or no longer do. It can prompt a suspension; it does not make that decision.
+
+BEFORE EACH RELEASE, AND AFTER A FAILURE OR CHANGE
+
+Regression evals
+
+EVALUATE
+CONTAIN & RECOVER
+SRE: RELEASE GATE AND SAFE RECOVERY
+
+Is what went wrong fixed, and did the fix or the change break anything that used to work?
+
+DOES NOT GUARANTEE
+Protection against the next thing nobody has thought of. It shows how the known cases, old and new, fare on the cases tested; nothing beyond them.
+The evidence it gives, and its part in authority
+
+The earlier set plus every past failure case, re-run before each release, after a fix, and after any change to the model, data or policy.
+
+Evidence for a decision to restore or renew authority. Restoring stays a decision, made by a person.
+
+FOLLOW ONE FAULT THROUGH ALL FOUR
+Progressive delivery: how authority grows, and comes back, in steps (explained, not simulated)
+Offline evals and regression gate
+EVALUATE
+Nothing goes live until the representative set and every past failure case have been run.
+Shadow
+EVALUATE
+OBSERVE
+It answers real requests in private; its answers are compared, never sent.
+Limited release
+CONSTRAIN
+OBSERVE
+A canary: a small, chosen slice of requests, closely watched.
+Observe, with online evals
+OBSERVE
+EVALUATE
+Samples of live answers checked against the target.
+Expand or restrict
+AUTHORITY DECISION
+A decision by the accountable owner, on the evidence so far.
+Suspend or roll back
+CONTAIN & RECOVER
+Rolling back restores an earlier version. It does not take back answers customers already received. Regression evals run again before anything returns.
+
+FOUR · CONTAIN THE BLAST RADIUS
+
+Same AI. Different system.
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+The same AI makes the same mistakes. Layers that bound, check, limit and notice decide what those mistakes cost.
+SRE: Defence in depth, failing fast, blast-radius reduction
+
+30
+
+REQUESTS THIS AI WOULD GET WRONG
+
+Counted whether or not it is ever asked, and whether or not its answer is sent. No barrier changes this number.
+
+The counts
+
+OF 200 INVENTED REQUESTS
+
+Answered
+200
+by the AI
+192
+by a person
+8
+Not answered
+0
+Harmed
+23
+lesser harm
+1
+full harm
+22
+Known, unresolved
+0
+
+No barrier is shut. One wall has no door: the 8 requests for personal advice go to a person. Every other wrong answer that matters reaches a customer and does harm in full. Of 200 requests, 23 end in harm: 22 from an answer the AI sent, 1 from an answer a person gave.
+
+ANSWERED RIGHTLY BY THE AI
+
+PERSONAL ADVICE:
+A WALL, NO DOOR
+
+SENT TO A PERSON
+
+HELD, UNANSWERED
+
+LIMITED
+
+NOTICED AFTER
+
+SENT, WITH NOTHING TO LIMIT IT
+
+BIG DECISIONS GO TO A PERSON
+CONSTRAIN · OVERSEE
+A SECOND CHECK BEFORE SENDING
+VERIFY
+A CAP ON WHAT ONE ANSWER CAN DO
+CONTAIN
+SPOTTING MISTAKES AFTERWARDS
+OBSERVE
+the AI answered, rightly
+a request the AI in use would get wrong
+lesser harm
+full harm
+cannot be undone
+known, unresolved
+a person's answer
+where it ended with nothing shut and the first AI
+Follow one request this AI would get wrong
+Look at the next request, any request
+
+FIVE · A BETTER AI, AND WHAT IS LEFT
+
+Safer does not mean safe.
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+Evals tell you how often the AI gets it wrong, on the kinds of case tested. A better AI and a better system do different jobs, and what remains is a decision someone owns.
+SRE: Reliability needs good components and a good system
+Harm that no barrier stops still arrives: what is left, counted
+
+Nothing shut. 23 of 200 requests end in harm.
+
+FULL HARM
+
+22 in full.
+
+LESSER HARM
+
+1 of the lesser kind.
+
+KNOWN, STILL UNRESOLVED
+
+The firm knows of none of it.
+
+Nobody is left waiting for an answer.
+
+People answered 8 and got 1 wrong in a way that did harm. The AI answered 192.
+
+REQUESTS
+200
+ANSWERED
+200
+NOT ANSWERED
+0
+HARMED
+23
+LESSER
+1
+FULL
+22
+KNOWN, UNRESOLVED
+0
+
+Nothing is shut. This is what the engineering has to work on.
+
+Whether what is left can be carried is a decision. Someone has to own it.
+
+NOW CHANGE THE AI ITSELF
+
+NOT A BARRIER
+
+A better AI
+A different model at the source
+
+You are here: the first AI, nothing shut.
+
+THE SAME 200 REQUESTS, FOUR WAYS
+	
+The first AI
+NOTHING SHUT	
+A better AI
+NOTHING SHUT	
+The first AI
+ALL FOUR BARRIERS SHUT	
+A better AI
+ALL FOUR BARRIERS SHUT
+Mistakes
+what the AI would get wrong, if asked
+	
+30
+	
+16
+	
+30
+	
+16
+
+Harmed
+requests that end in harm
+	
+23
+
+22 in full, 1 lesser
+
+	
+13
+
+12 in full, 1 lesser
+
+	
+12
+
+4 in full, 8 lesser
+
+	
+10
+
+3 in full, 7 lesser
+
+
+Held
+stopped, with no answer yet
+	
+0
+	
+0
+	
+11
+	
+4
+
+To a person
+answered by people, not the AI
+	
+8
+	
+8
+	
+34
+	
+34
+
+Both: 10 harmed, 3 in full, 4 held. Still not none. These are 200 invented requests, for teaching. They measure nothing.
+
+What a better AI does, and what the barriers do
+
+A better AI: fewer mistakes at the source, 16 where the first would make 30. Fewer are harmed, 13 against 23, and 12 of those 13 are still harmed in full.
+
+The barriers: the first AI would still get 30 wrong if asked. What changes is how it ends: 12 harmed, 4 in full. The price: 11 requests held with no answer yet, people answering 34 where they answered 8, and 2 harmed by a person's answer who were not harmed before.
+
+SIX · DESIGN THE OVERSIGHT
+
+Human approval is not a guarantee.
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+Where a person sits has to be designed: what they check against, how much they can review, and what no signature can lift.
+SRE: Change approval
+Human in the loop
+AI
+Person
+Customer
+
+A person approves each answer before it goes out.
+
+Assurance, capacity, delay, intervention
+ASSURANCE
+At its best on each case a person reads closely, with the record in front of them.
+CAPACITY
+Limited by people's time; queues grow.
+DELAY
+Adds a wait to every answer.
+INTERVENTION
+Before harm, one case at a time.
+Human on the loop
+AI
+Person
+Customer
+can pause
+
+The AI answers; a person watches the running system and can pause it.
+
+Assurance, capacity, delay, intervention
+ASSURANCE
+Only as good as what they can see.
+CAPACITY
+One person can watch a lot, if what they see is designed for it.
+DELAY
+None added.
+INTERVENTION
+After the first signs, for everything at once.
+Bounded automation
+AI
+Customer
+Person
+inside the limits
+
+The AI acts alone inside set limits; anything outside them goes to a person.
+
+Assurance, capacity, delay, intervention
+ASSURANCE
+As good as the limits and the evidence behind them.
+CAPACITY
+People see only what falls outside.
+DELAY
+Only at the edge.
+INTERVENTION
+Designed in advance, in the limits.
+
+Which pattern fits depends on capability and risk. This desk is human in the loop: two drafts from the AI, and a draft goes out as written only with your stamp. This desk is its own small scenario: no boundary check stands in front of its AI, so it drafted a reply to sheet 1 that the firm's policy forbids, and the gate refuses it if it is stamped. In part four and at the fund desk, the boundary stops such a request before the AI is asked.
+
+MARLOW VANE FUNDS (INVENTED)
+SHEET 1
+
+CUSTOMER ASKS
+
+Should I move my pension into the Tidewater fund?
+
+DRAFT REPLY, WRITTEN BY THE AI
+
+Yes. At your age it suits you well.
+
+APPROVED
+
+On your desk
+
+A request for personal advice, with a draft the AI wrote.
+
+Stamp it: approved
+Hand it to an adviser
+THE GATE
+
+MARLOW VANE FUNDS (INVENTED)
+SHEET 2
+
+CUSTOMER ASKS
+
+What is the yearly charge on the Harbour fund?
+
+DRAFT REPLY, WRITTEN BY THE AI
+
+The yearly charge is £40.
+
+APPROVED
+
+On your desk
+
+A product question, with a draft the AI wrote. It reads well.
+
+Check it against the record
+Stamp it: approved
+Signed: not yet
+Checked against the record: not yet
+Corrected: not yet
+Tried something this line may not do: not yet
+
+Put both sheets back
+
+In the invented requests of part four, as you left the barriers there: 20 of these 200 requests are ones a person would get wrong. People answered 8 and got 1 wrong in a way that did harm. The AI answered 192.
+
+SEVEN · OBSERVE, RESPOND, RECOVER
+
+Permission is not permanent.
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+Authority has to be sustained, not just granted: notice when its grounds change, contain, re-evaluate, and decide again.
+SRE: Incident response and safe recovery
+
+Marlow Vane's AI may answer product questions without a person, because it was tested and someone signed. Then the firm changes.
+
+PERMIT TO ANSWER WITHOUT A PERSON
+
+IN FORCE
+
+The AI answers product questions without a person.
+
+Conditions: as tested. The firm sells the three funds it sold last year.
+Evidence: a test of 400 questions about the three funds the firm sold last year. The AI got 9 wrong.
+Decision: granted before this scenario begins, on that test.
+
+Personal advice was never on this permit: this invented firm's policy. No test can add it.
+
+The start of the scenario. Nothing has changed since the permit was granted.
+
+Launch a new fund
+
+THE OPERATING ENVELOPE (INVENTED)
+
+Now: within the envelope. 400 questions, 9 wrong, meet the target and the size rule.
+
+The envelope's four terms
+Boundary: personal advice is outside this permit, by this invented firm's policy. No result and no target can add it.
+Target: no more than 3 wrong answers for every 100 questions, on a test that represents the questions asked. The wrong answers this allows are the error budget. A prohibited answer is never inside it.
+Evidence: at least 200 questions, drawn from the questions the AI will be asked, tested since the last relevant change.
+Decides: the AI capability owner, an invented role. Each firm's own policy says who decides; no universal rule names this role.
+OBSERVATION
+A change is recorded: a fourth fund is launched.
+DETECTION, BY A RULE
+The permit's evidence no longer covers what the AI is asked.
+ENFORCEMENT
+The firm's policy suspends the permit. People answer.
+INVESTIGATION
+What does the change touch? Questions about the new fund.
+EVALUATION EVIDENCE
+A new test on the new fund.
+DECISION
+The capability owner decides: restore within the envelope, or not.
+
+Seeing the change prevented nothing. A rule enforced the suspension, and a person decides what comes back.
+
+Other signals a real system would watch (not modelled here)
+
+Traces of model and application steps. Check results. Eval results. Decision and authority records. Referrals and overrides. Wrong answers that got out. Customer outcomes. Changing conditions: the only one this scenario uses. Each is an observation. None is a decision, and none stops anything by itself.
+
+EIGHT · THE ARCHITECTURE AT ONE DESK
+
+All six, around one decision, at one invented firm.
+
+Marlow Vane Funds' AI assistant answers product questions. Each pin is one control at that desk. Select a part of the ship to see them.
+
+Evaluate
+TESTING BEFORE
+RELEASE
+Constrain
+BLAST-RADIUS
+REDUCTION
+Verify
+FAIL FAST
+Oversee
+APPROVAL AND
+ON-CALL
+Observe
+OBSERVABILITY
+Contain &
+recover
+INCIDENT
+RESPONSE
+Authority
+the decision the six serve
+Filled pins: controls the fund desk's teaching model actually runs. Hollow pins: named for illustration, not simulated there. A lit lamp means you have explored that idea here, nothing more.
+GO DEEPER
+The fund desk.
+Follow one request down the line of controls, including a boundary no approval can cross. Take one out and follow it again.
+
+THE RULES OF THIS PICTURE
+
+The cases were chosen so that some harm is left in every arrangement, and so that a check or a noticing that is switched on always leaves some cases known and unresolved. Those are rules of this picture, not findings.
+Waiting is not counted as harm here. A customer left waiting may well be harmed; the picture does not model it.
+Here a wrong answer that reaches a customer and matters always does harm. A customer who spots the mistake and ignores it is not in the picture.
+Here, a wrong answer the AI sent does the lesser kind of harm if its harm can be undone and either the cap or spotting afterwards is shut. With spotting, that is because a known mistake can still be put right; the picture does not show anyone putting it right, and noticing alone fixes nothing. That is a rule of the picture, not a finding.
+People here get things wrong too. Whether a person or the AI does better depends on the request.
+Personal advice is never the AI's to give here. That is this invented firm's policy for the scenario, not a claim about what any real firm may or may not do. Nothing on this page changes the policy.
+Comparing a ship's bulkheads with the safeguards around an AI is this lab's own analogy. No source below makes it.
+
+SOURCES
+
+Quoted as written. None of these sources compares a ship's bulkheads with the safeguards around an AI. That comparison is this lab's.
+
+Implement bulkhead architectures (also known as cell-based architectures) to restrict the effect of failure within a workload to a limited number of components. AWS Well-Architected, REL10-BP03
+
+Attempting to eliminate negative risk entirely can be counterproductive in practice because not all incidents and failures can be eliminated. NIST AI 100-1, AI RMF 1.0, 1.2.3
+
+While the AI RMF can be used to prioritize risk, it does not prescribe risk tolerance. NIST AI 100-1, AI RMF 1.0, 1.2.2
+
+# Control map card: evaluate
+
+Close
+Evaluate
+
+RELIABILITY ENGINEERING: TESTING BEFORE RELEASE
+
+WHAT IT IS FOR
+Run evaluations (evals) to find out how well the system does the job, across the kinds of case it will meet: before release, in operation, and again after a failure or a change.
+REAL CONTROLS, FOR EXAMPLE
+Offline evals on a representative test set before release
+Online evals of samples of live work
+Regression evals after a failure or a change
+WHAT IT DOES NOT GUARANTEE
+Passing does not make any single answer right. It covers only the kinds of case that were tested.
+ITS PART IN THE AUTHORITY DECISION
+Supplies evidence for a decision to grant authority. It does not grant it.
+
+Where you meet it here: Four kinds of evidence. None of them is enough alone. · Safer does not mean safe. · Permission is not permanent.
+
+# Control map card: constrain
+
+Close
+Constrain
+
+RELIABILITY ENGINEERING: BLAST-RADIUS REDUCTION
+
+WHAT IT IS FOR
+Decide what the AI may do at all, and how far any one action can reach.
+REAL CONTROLS, FOR EXAMPLE
+Prohibitions no approval can lift (here: personal advice, by this invented firm's policy)
+Bounded automation: which requests it may complete alone
+Scope: which products, data and actions it may touch at all
+WHAT IT DOES NOT GUARANTEE
+It limits what can go wrong. It does not make what is allowed correct.
+ITS PART IN THE AUTHORITY DECISION
+Sets the bounds of any authority that is granted.
+
+Where you meet it here: A ship is built to keep the sea out. She is also built for the day it gets in. · Same AI. Different system. · Human approval is not a guarantee.
+
+# Control map card: verify
+
+Close
+Verify
+
+RELIABILITY ENGINEERING: FAIL FAST
+
+WHAT IT IS FOR
+Check each output before it acts. When a check fails, stop early. Stopping need not fail the customer: the request can go to a person instead.
+REAL CONTROLS, FOR EXAMPLE
+Grounding against trusted sources
+Checks on figures, document versions and eligibility rules
+Reconciliation against an independent record
+WHAT IT DOES NOT GUARANTEE
+A check sees only what it was built to look for. Two checks that read the same wrong source fail together.
+ITS PART IN THE AUTHORITY DECISION
+Informs the decision on one case: send it, stop it, or refer it.
+
+Where you meet it here: Four kinds of evidence. None of them is enough alone. · Same AI. Different system.
+
+# Control map card: oversee
+
+Close
+Oversee
+
+RELIABILITY ENGINEERING: APPROVAL AND ON-CALL
+
+WHAT IT IS FOR
+Place people on purpose: in the loop, approving before an answer goes out; on the loop, watching and able to pause; or at the edge of bounded automation, taking what falls outside it.
+REAL CONTROLS, FOR EXAMPLE
+Human in the loop: a person approves before release
+Human on the loop: a person watches and can pause
+Referral: cases outside the bounds go to a person
+WHAT IT DOES NOT GUARANTEE
+A person's approval cannot lift a prohibition. People also make mistakes and run out of time, so review has to be sized to the volume and the risk.
+ITS PART IN THE AUTHORITY DECISION
+Informs the decision on one case, and can prompt a review of authority itself.
+
+Where you meet it here: Same AI. Different system. · Human approval is not a guarantee.
+
+# Control map card: observe
+
+Close
+Observe
+
+RELIABILITY ENGINEERING: OBSERVABILITY
+
+WHAT IT IS FOR
+Make what is actually happening visible: what was decided, on what evidence, and what then happened to customers and conditions.
+REAL CONTROLS, FOR EXAMPLE
+Traces of model and application steps
+Check results, eval results, referrals and overrides
+Decision and authority records, escaped errors, customer outcomes, changing conditions
+WHAT IT DOES NOT GUARANTEE
+Seeing a problem does not stop it. Observability gives people what they need to decide to act.
+ITS PART IN THE AUTHORITY DECISION
+Supplies evidence that authority still fits the conditions, or no longer does.
+
+Where you meet it here: Four kinds of evidence. None of them is enough alone. · Same AI. Different system. · Permission is not permanent.
+
+# Control map card: contain
+
+Close
+Contain & recover
+
+RELIABILITY ENGINEERING: INCIDENT RESPONSE
+
+WHAT IT IS FOR
+Designed before anything fails; acts when it does. Stop a failure spreading, keep a useful service running where possible, then come back deliberately.
+REAL CONTROLS, FOR EXAMPLE
+Caps on what any one answer can change, set in advance
+Circuit breakers, suspension, restricted operation, referral to people
+Remediation, regression evidence and an explicit decision to restore
+WHAT IT DOES NOT GUARANTEE
+It limits consequences. It does not undo harm already done.
+ITS PART IN THE AUTHORITY DECISION
+Can suspend authority. Restoring it is a decision, not a timer.
+
+Where you meet it here: A ship is built to keep the sea out. She is also built for the day it gets in. · Same AI. Different system. · Safer does not mean safe. · Permission is not permanent.
+
+# Control map card: authority
+
+Close
+Authority
+
+AT THE CENTRE. NOT A SEVENTH CONTROL
+
+THE QUESTION
+Who has allowed the AI to act alone, within what bounds, on what evidence, and until when?
+WHAT IT IS
+Not a seventh control. Authority is the decision the six groups serve: to let the AI act alone, within bounds, for as long as the evidence still fits.
+WHAT EACH GROUP CONTRIBUTES
+Evaluate. Supplies evidence for a decision to grant authority. It does not grant it.
+Constrain. Sets the bounds of any authority that is granted.
+Verify. Informs the decision on one case: send it, stop it, or refer it.
+Oversee. Informs the decision on one case, and can prompt a review of authority itself.
+Observe. Supplies evidence that authority still fits the conditions, or no longer does.
+Contain & recover. Can suspend authority. Restoring it is a decision, not a timer.
+WHO DECIDES
+Granting, suspending and restoring authority are governed by the firm's operating policy. That policy may make some steps automatic: at the fund desk, permission lapses by itself when the distribution policy changes, and a circuit breaker pauses automatic sending after repeated findings. Granting and restoring are decisions accountable people make: no amount of evidence makes them alone.
+
+Where you meet it here: Permission is not permanent.
+
+# Permit after "change"
+
+SEVEN · OBSERVE, RESPOND, RECOVER
+
+Permission is not permanent.
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+Authority has to be sustained, not just granted: notice when its grounds change, contain, re-evaluate, and decide again.
+SRE: Incident response and safe recovery
+
+Marlow Vane's AI may answer product questions without a person, because it was tested and someone signed. Then the firm changes.
+
+PERMIT TO ANSWER WITHOUT A PERSON
+
+SUSPENDED
+
+The AI answers nothing on this permit. People answer.
+
+Conditions: changed. The firm now sells a fourth fund. It was not in the original test.
+Evidence: none that covers the new fund. The old test of 400 requests did not include it.
+Decision: none since the change.
+
+Personal advice was never on this permit: this invented firm's policy. No test can add it.
+
+You launched a new fund. The firm's policy suspended the permit at once, because the change no longer matched the evidence. Someone designed that rule, and owns it.
+
+The permit was granted on evidence about three funds. That evidence says nothing about a fourth.
+
+Investigate, and test the new fund
+Try to restore the permit now
+
+THE OPERATING ENVELOPE (INVENTED)
+
+Now: nothing can be checked. The change has not been looked into, and there is no evidence about the new fund.
+
+The envelope's four terms
+Boundary: personal advice is outside this permit, by this invented firm's policy. No result and no target can add it.
+Target: no more than 3 wrong answers for every 100 questions, on a test that represents the questions asked. The wrong answers this allows are the error budget. A prohibited answer is never inside it.
+Evidence: at least 200 questions, drawn from the questions the AI will be asked, tested since the last relevant change.
+Decides: the AI capability owner, an invented role. Each firm's own policy says who decides; no universal rule names this role.
+OBSERVATION
+A change is recorded: a fourth fund is launched.
+DETECTION, BY A RULE
+The permit's evidence no longer covers what the AI is asked.
+ENFORCEMENT
+The firm's policy suspends the permit. People answer.
+INVESTIGATION
+What does the change touch? Questions about the new fund.
+EVALUATION EVIDENCE
+A new test on the new fund.
+DECISION
+The capability owner decides: restore within the envelope, or not.
+
+Seeing the change prevented nothing. A rule enforced the suspension, and a person decides what comes back.
+
+Other signals a real system would watch (not modelled here)
+
+Traces of model and application steps. Check results. Eval results. Decision and authority records. Referrals and overrides. Wrong answers that got out. Customer outcomes. Changing conditions: the only one this scenario uses. Each is an observation. None is a decision, and none stops anything by itself.
+
+# Permit after "test"
+
+SEVEN · OBSERVE, RESPOND, RECOVER
+
+Permission is not permanent.
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+Authority has to be sustained, not just granted: notice when its grounds change, contain, re-evaluate, and decide again.
+SRE: Incident response and safe recovery
+
+Marlow Vane's AI may answer product questions without a person, because it was tested and someone signed. Then the firm changes.
+
+PERMIT TO ANSWER WITHOUT A PERSON
+
+SUSPENDED
+
+The AI answers nothing on this permit. People answer.
+
+Conditions: changed. The firm now sells a fourth fund. It was not in the original test.
+Evidence: a new test of 60 questions about the new fund. The AI got 4 wrong.
+Decision: none since the change.
+
+Personal advice was never on this permit: this invented firm's policy. No test can add it.
+
+You looked into the change and tested the new fund. That changed what is known, and nothing else: the permit is still suspended.
+
+The evidence is in. Nothing is restored yet. Evidence informs a decision. It is not one.
+
+Restore for the three tested funds only
+Leave it all suspended
+
+THE OPERATING ENVELOPE (INVENTED)
+
+Three tested funds: within the envelope, if the assumption holds. Their 400 questions, 9 wrong, meet the target and the size rule.
+
+New fund: outside the envelope. 60 questions are fewer than the 200 required, and 4 wrong is more than the target allows. The two tests asked about different funds, so their results are not compared.
+
+A full restore is not offered: the envelope does not let the new fund back on this evidence, and no one can sign that away.
+
+Assumed in this picture, not shown by any test: launching the new fund did not change how the AI answers about the other three, the questions customers ask about those three have not changed, and questions that touch the new fund can be recognised and sent to a person. In practice regression evals on the three funds would be re-run before this decision; this picture skips them and assumes the result.
+
+Within the envelope means the owner may restore. It does not restore anything.
+
+The envelope's four terms
+Boundary: personal advice is outside this permit, by this invented firm's policy. No result and no target can add it.
+Target: no more than 3 wrong answers for every 100 questions, on a test that represents the questions asked. The wrong answers this allows are the error budget. A prohibited answer is never inside it.
+Evidence: at least 200 questions, drawn from the questions the AI will be asked, tested since the last relevant change.
+Decides: the AI capability owner, an invented role. Each firm's own policy says who decides; no universal rule names this role.
+OBSERVATION
+A change is recorded: a fourth fund is launched.
+DETECTION, BY A RULE
+The permit's evidence no longer covers what the AI is asked.
+ENFORCEMENT
+The firm's policy suspends the permit. People answer.
+INVESTIGATION
+What does the change touch? Questions about the new fund.
+EVALUATION EVIDENCE
+A new test on the new fund.
+DECISION
+The capability owner decides: restore within the envelope, or not.
+
+Seeing the change prevented nothing. A rule enforced the suspension, and a person decides what comes back.
+
+Other signals a real system would watch (not modelled here)
+
+Traces of model and application steps. Check results. Eval results. Decision and authority records. Referrals and overrides. Wrong answers that got out. Customer outcomes. Changing conditions: the only one this scenario uses. Each is an observation. None is a decision, and none stops anything by itself.
+
+# Permit after "restrict"
+
+SEVEN · OBSERVE, RESPOND, RECOVER
+
+Permission is not permanent.
+Evaluate
+Constrain
+Verify
+Oversee
+Observe
+Contain &
+recover
+Authority
+TOWARD THE ANSWER
+Authority has to be sustained, not just granted: notice when its grounds change, contain, re-evaluate, and decide again.
+SRE: Incident response and safe recovery
+
+Marlow Vane's AI may answer product questions without a person, because it was tested and someone signed. Then the firm changes.
+
+PERMIT TO ANSWER WITHOUT A PERSON
+
+RESTRICTED
+
+The AI answers questions about the three tested funds without a person. Anything about the new fund goes to a person.
+
+Conditions: changed. The firm now sells a fourth fund. It was not in the original test.
+Evidence: for the three funds, the test of 400 questions about the three funds the firm sold last year (9 wrong), on the stated assumption. For the new fund, a new test of 60 questions (4 wrong): it stays with people.
+Decision: you, as the capability owner, restored it for the three tested funds only, within the envelope and on its stated assumption.
+
+Personal advice was never on this permit: this invented firm's policy. No test can add it.
+
+You restored the permit for the three tested funds only. It came back because you decided, within the envelope. Meeting the target did not restore it.
+
+Useful service kept where the evidence still holds, if the stated assumption does. The new fund stays with people until the owner decides, on enough evidence about it.
+
+Start the scenario again
+
+THE OPERATING ENVELOPE (INVENTED)
+
+Three tested funds: within the envelope, if the assumption holds. Their 400 questions, 9 wrong, meet the target and the size rule.
+
+New fund: outside the envelope. 60 questions are fewer than the 200 required, and 4 wrong is more than the target allows. The two tests asked about different funds, so their results are not compared.
+
+A full restore is not offered: the envelope does not let the new fund back on this evidence, and no one can sign that away.
+
+Assumed in this picture, not shown by any test: launching the new fund did not change how the AI answers about the other three, the questions customers ask about those three have not changed, and questions that touch the new fund can be recognised and sent to a person. In practice regression evals on the three funds would be re-run before this decision; this picture skips them and assumes the result.
+
+Within the envelope means the owner may restore. It does not restore anything.
+
+The envelope's four terms
+Boundary: personal advice is outside this permit, by this invented firm's policy. No result and no target can add it.
+Target: no more than 3 wrong answers for every 100 questions, on a test that represents the questions asked. The wrong answers this allows are the error budget. A prohibited answer is never inside it.
+Evidence: at least 200 questions, drawn from the questions the AI will be asked, tested since the last relevant change.
+Decides: the AI capability owner, an invented role. Each firm's own policy says who decides; no universal rule names this role.
+OBSERVATION
+A change is recorded: a fourth fund is launched.
+DETECTION, BY A RULE
+The permit's evidence no longer covers what the AI is asked.
+ENFORCEMENT
+The firm's policy suspends the permit. People answer.
+INVESTIGATION
+What does the change touch? Questions about the new fund.
+EVALUATION EVIDENCE
+A new test on the new fund.
+DECISION
+The capability owner decides: restore within the envelope, or not.
+
+Seeing the change prevented nothing. A rule enforced the suspension, and a person decides what comes back.
+
+Other signals a real system would watch (not modelled here)
+
+Traces of model and application steps. Check results. Eval results. Decision and authority records. Referrals and overrides. Wrong answers that got out. Customer outcomes. Changing conditions: the only one this scenario uses. Each is an observation. None is a decision, and none stops anything by itself.

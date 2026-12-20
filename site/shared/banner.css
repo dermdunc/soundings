@@ -1,0 +1,6 @@
+/* The one line the launch build adds above the Assurance walkthrough (INT-2026-12-13-001, owner O2: included, labelled
+   exploratory). Its own file, so none of the shell's classes can reach the walkthrough's styles. */
+.launch-banner { margin: 0; padding: .6rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--rule); background: var(--bg-2);
+  font: 400 .88rem/1.45 var(--text); color: var(--ink-2); }
+.launch-banner strong { color: var(--ink); }
+.launch-banner a { color: var(--brass); }

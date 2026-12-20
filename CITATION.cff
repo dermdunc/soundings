@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you refer to Soundings, please cite it as below."
+title: "Soundings: engineering trust in AI"
+authors:
+  - alias: dermdunc
+license: MIT
+url: "https://soundings.theagentictekton.com"
+abstract: "Small interactive teaching pieces on responsible AI as an engineering discipline, for non-technical executives. Everything in them is invented; a teaching piece, not guidance or assurance. Alpha: reviewed by AI reviewers, not yet by its audience."

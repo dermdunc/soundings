@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="An alpha, experimental Socratic tutor for Claude that teaches the ideas behind Soundings by asking questions, using the safeguards toy as its answer key.">
+<title>Socrates (alpha) · Soundings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/launch.css">
+<link rel="stylesheet" href="/shared/banner.css">
+</head>
+<body>
+<p class="launch-banner" data-testid="alpha-banner"><strong>Alpha, experimental learning medium.</strong> Tested only against simulated learners; not yet taken by a real learner. It can get things wrong, and it is not an assessment of anyone.</p>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<main id="main" class="launch prose">
+  <p class="kicker">Socrates · alpha</p>
+  <h1>Learn it by being asked, not told</h1>
+
+  <p>Socrates is a set of instructions for Claude that turns it into a strict tutor. It does not explain the ideas behind Soundings. It asks you questions, has you predict what the <a href="/toy/">safeguards toy</a> will do before you run it, and marks your answers against the toy&rsquo;s own rule, not the tutor&rsquo;s opinion.</p>
+
+  <h2>What alpha means here</h2>
+  <ul>
+    <li><strong>It has only been tried by simulated learners.</strong> Four runs with AI agents playing executives found real faults, and the rules were tightened after each. No person has taken it yet.</li>
+    <li><strong>It can still get things wrong.</strong> A tutor following these rules can misjudge an answer or misstate what you have seen. If it does, the toy is right and the tutor is wrong.</li>
+    <li><strong>It is not an assessment.</strong> Its levels describe this course&rsquo;s checks, in one conversation, and the answers ship with the course. Do not use them to judge anyone.</li>
+    <li><strong>It teaches the invented world of Soundings.</strong> It names no real regulation, regulator or measured rate, and declines to.</li>
+  </ul>
+
+  <h2>What you need</h2>
+  <p>Claude Code, and time for a long conversation. Socrates runs in your own Claude session: this site sends nothing to any AI service and keeps nothing you type. The three files:</p>
+  <ul>
+    <li><a href="/socrates/files/SKILL.md" download="SKILL.md">SKILL.md</a>: the tutor&rsquo;s rules.</li>
+    <li><a href="/socrates/files/LICENSE-janestreet.md" download="LICENSE-janestreet.md">LICENSE-janestreet.md</a>: the licence for the method it is built on.</li>
+    <li><a href="/socrates/files/socrates-rai-pack.md" download="socrates-rai-pack.md">socrates-rai-pack.md</a>: the course, with the toy&rsquo;s answer key.</li>
+  </ul>
+  <p class="answer-key-note" data-testid="answer-key-note"><strong>Do not open the course file.</strong> It holds the answer key: every result the toy can give, and the facts the tutor marks against. The tutor cannot tell whether you have read it. If you do, its levels show what you read, not what you reasoned.</p>
+
+  <h2>How to start</h2>
+  <ol>
+    <li>In an empty folder, put <code>SKILL.md</code> and <code>LICENSE-janestreet.md</code> in <code>.claude/skills/socrates-gremlin/</code>, and the course in <code>docs/learning/socrates-rai-pack.md</code>.</li>
+    <li>Open Claude Code in that folder and say: <em>Socrates, teach me responsible AI using the Soundings pack.</em></li>
+    <li>Answer its first questions before you open the toy. When it asks you to run a mix, use the <a href="/toy/">safeguards toy</a>.</li>
+  </ol>
+  <p>That is the setup the simulated runs used. Other ways of giving Claude the files have not been tried.</p>
+
+  <h2>Where it comes from</h2>
+  <p>The questioning method is Jane Street&rsquo;s <code>socratic-tutor</code> skill, used under its MIT licence and unchanged apart from its frontmatter and heading levels; its notice is in the licence file and at the end of <code>SKILL.md</code>. Everything added to it, the course and the answer key included, is ours, and any fault in those parts is ours too.</p>
+</main>
+<footer class="site-foot">
+  <p>Soundings: engineering trust in AI, preview. Socrates is an alpha, experimental learning medium. The private working records behind it (intents, reviews and simulated runs) are kept separately and are not published.</p>
+</footer>
+</body>
+</html>

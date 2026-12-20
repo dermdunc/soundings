@@ -1,0 +1,112 @@
+/* Explore E1. Layout only; components are in /shared/et.css. */
+main.wrap { padding-top: 1.6rem; padding-bottom: 3rem; }
+.small { font-size: .88rem; }
+.lead { font-size: 1.08rem; color: var(--ink-2); max-width: 46rem; margin: .8rem 0 1.2rem; }
+section + section { margin-top: 2.6rem; }
+h2 { font-size: 1.5rem; margin-bottom: .6rem; }
+.step-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+
+/* legend keys: shapes drawn in CSS, each with its word */
+.legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
+.legend-note { flex-basis: 100%; color: var(--muted); margin-top: .2rem; }
+.k { display: inline-block; width: .8em; height: .8em; flex: none; }
+.k-sent { background: var(--well); border-radius: 50%; }
+.k-person { background: var(--person); border-radius: 50%; }
+.k-held { border: 2px solid var(--held); border-radius: 50%; }
+.k-wrong { position: relative; background: none; }
+.k-wrong::before, .k-wrong::after, .k-x::before, .k-x::after { content: ''; position: absolute; left: 44%; top: -8%; width: 2px; height: 116%; transform: rotate(45deg); }
+.k-wrong::after, .k-x::after { transform: rotate(-45deg); }
+.k-wrong::before, .k-wrong::after { background: var(--ink-2); }
+.k-x::before, .k-x::after { background: var(--ink); }
+/* Harm: a square. Severity is the fill (solid full, hatched lesser); harm that cannot be undone adds a square red frame, separately
+   (owner, checkpoint-1 correction). No cross for harm itself: the cross is incorrect AI output only (Release Decision 01). */
+.k-harm, .k-harm-lesser { position: relative; background: var(--harm); }
+.k-irrev { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--harm); }
+.k-harm-lesser { background: repeating-linear-gradient(45deg, var(--harm-soft) 0 2px, transparent 2px 4px); outline: 1px solid var(--harm-soft); }
+.k-empty { border: 1px dashed var(--muted); }
+
+/* home */
+.home-grid { display: grid; grid-template-columns: minmax(19rem, 26rem) 1fr; gap: 2rem; align-items: start; }
+.home h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin: .4rem 0 .8rem; }
+.home-q { font: 400 1.25rem/1.35 var(--display); margin-bottom: 1.2rem; }
+.home-label { margin-bottom: .5rem; }
+.home-text .facts { margin: .4rem 0 .6rem; }
+.facts th.cur.on { color: var(--ink); }
+.thirty { margin-top: .9rem; padding: .7rem .9rem; border: 1px solid var(--rule); border-radius: 6px; }
+.thirty strong { font: 600 1.6rem/1 var(--display); color: var(--ink); margin-right: .3rem; }
+.home-view { margin: 0; }
+.place-cards { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; }
+.place-cards .card.authority { border-color: var(--brass); }
+.place-cards h3 a { color: var(--ink); }
+.onward { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+@media (max-width: 62rem) { .home-grid { grid-template-columns: 1fr; } .home-view { order: -1; } }
+
+/* a place */
+.place-head { display: grid; grid-template-columns: 1fr minmax(12rem, 20rem); gap: 1.5rem; align-items: center; }
+.place-head h1 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-top: .35rem; }
+.mini { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg-2); }
+@media (max-width: 40rem) { .place-head { grid-template-columns: 1fr; } .mini { max-width: 18rem; } }
+.stage { background: var(--bg-2); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem 1.3rem; margin-top: 1.2rem; }
+.stage-controls { display: grid; gap: .55rem; margin: .7rem 0 1.1rem; }
+.presses { align-items: center; }
+.presses .plaque { margin-right: .3rem; }
+.ev-panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.ev-big { font: 500 1.2rem/1.35 var(--display); margin-top: .35rem; }
+.ev-wrong { border-color: var(--ink); border-style: dashed; }   /* incorrect, not harm: harm keeps its own colour */
+.ev-record { background: var(--ink); color: var(--bg); }
+.ev-record .plaque { color: var(--brass-ink); }
+.ev-result { margin: .9rem 0 .4rem; font-size: 1.05rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ev-mark { width: .85em; height: .85em; background: var(--ink-2); transform: rotate(45deg); display: inline-block; }
+.ev-ref { margin-top: .8rem; display: none; }
+.stage[data-view="one"] .ev-all, .stage[data-view="one-ref"] .ev-all { display: none; }
+.stage[data-view="all"] .ev-one { display: none; }
+.stage[data-view="one-ref"] .ev-ref { display: block; }
+.ev-count { font: 600 1.5rem/1.2 var(--display); }
+.ev-marks { display: grid; grid-template-columns: repeat(40, minmax(0, 1fr)); gap: 3px; max-width: 46rem; margin: .8rem 0 .5rem; }
+.ev-m { aspect-ratio: 1; border-radius: 50%; background: var(--well); }
+.ev-m.wrong { border-radius: 0; background: linear-gradient(45deg, transparent 40%, var(--ink) 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, var(--ink) 40% 60%, transparent 60%); }   /* an incorrect AI answer: the cross (owner, 2026-12-13) */
+.ev-m.empty { background: none; border: 1px dashed var(--muted); }
+.ev-marks.dim .ev-m { opacity: .22; }
+.ev-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .84rem; margin-bottom: .5rem; }
+.ev-all p + p { margin-top: .35rem; }
+.ev-verdict { font-size: 1.1rem; }
+@media (max-width: 40rem) { .ev-panels { grid-template-columns: 1fr; } .ev-marks { grid-template-columns: repeat(20, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) { .ev-m { animation: ev-in .5s var(--ease) both; } @keyframes ev-in { from { opacity: 0; transform: scale(.4); } } }
+
+.purposes { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; margin: .8rem 0 1rem; }
+.purposes .card p + p { margin-top: .4rem; }
+.purposes .adjacent { border-style: dashed; background: none; }
+.permit-line { margin-top: 1rem; padding: .7rem .9rem; border: 1px solid var(--brass); border-radius: 6px; }
+.permit-line .plaque { margin-right: .5rem; }
+.ask { max-width: 46rem; padding-left: 1.3rem; }
+.ask li + li { margin-top: .35rem; }
+.limit { margin-top: .5rem; font-size: .88rem; color: var(--muted); }
+
+/* authority */
+.auth-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.2rem; align-items: start; }
+.auth-view { margin: 0; }
+.permit-card { border-width: 2px; }
+.permit-card[data-state="in_force"] { border-color: var(--brass); }
+.permit-card[data-state="suspended"], .permit-card[data-state="restricted"] { border-color: var(--curtailed); }
+.permit-word { font: 600 1.7rem/1.1 var(--display); margin: .2rem 0 .5rem; }
+.permit-card[data-state="suspended"] .permit-word, .permit-card[data-state="restricted"] .permit-word { color: var(--curtailed); }
+.permit-card .row { margin-top: .8rem; }
+.said { margin-top: .6rem; color: var(--ink); }
+.chain { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; counter-reset: c; }
+.chain li { border: 1px solid var(--rule); border-radius: 4px; padding: .5rem .6rem; font-size: .88rem; color: var(--muted); opacity: .45; }
+.chain li.on { opacity: 1; color: var(--ink-2); border-color: var(--ink-2); }
+.chain .plaque { display: block; }
+.roles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .6rem; }
+.roles li { border-left: 3px solid var(--brass); padding: .4rem .7rem; background: var(--bg-2); }
+.roles a { color: var(--ink); }
+@media (max-width: 62rem) { .auth-grid { grid-template-columns: 1fr; } }
+
+/* notes */
+.notes h1 { font-size: 2rem; margin: .3rem 0 .4rem; }
+.notes h2 { font-size: 1.2rem; margin: 1.6rem 0 .5rem; }
+.defs dt { font-weight: 700; margin-top: .6rem; }
+.defs dd { margin: .1rem 0 0; color: var(--ink-2); }
+.notice code, .notes code { font-family: var(--mono); font-size: .88em; }
+.notice { margin: 1rem 0; }
+#single-table { max-width: 40rem; }
+.key[hidden] { display: none; }

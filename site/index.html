@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Soundings: interactive pieces on responsible AI as an engineering discipline. Take a sounding before you trust the water. Everything in them is invented.">
+<title>Soundings · Engineering trust in AI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/gateway.css">
+</head>
+<body class="gw">
+<!-- The gateway (owner, 2026-12-20: "over the top, innovative, make people want to explore"; Socrates key). The toy that
+     was the front page lives at /toy/. Every word here is real HTML; the canvas is decoration and is hidden from
+     assistive technology. -->
+<a class="skip" href="#main">Skip to the content</a>
+<canvas class="gw-sea" id="gw-sea" aria-hidden="true"></canvas>
+<div class="gw-line" id="gw-line" aria-hidden="true"><span class="gw-lead"></span></div>
+<div class="gw-gauge" aria-hidden="true">
+  <span class="gw-gauge-k">Depth</span>
+  <span class="gw-gauge-v" id="gw-depth">Surface</span>
+  <span class="gw-gauge-track"><span class="gw-gauge-fill" id="gw-fill"></span></span>
+</div>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<main id="main" class="gw-main">
+  <section class="gw-hero" aria-labelledby="gw-title">
+    <p class="gw-kicker">Soundings · alpha</p>
+    <h1 class="gw-title" id="gw-title"><span class="gw-t1">Take a</span> <span class="gw-t2">sounding.</span></h1>
+    <p class="gw-lede">Before a ship trusts the water, it measures the depth. Before you let an AI act on its own, take yours.</p>
+    <p class="gw-sub">Every AI gets things wrong. These pieces show where the wrong answers land, and what changes where they land.</p>
+    <a class="gw-drop" href="#surface">Drop the line <span aria-hidden="true">&darr;</span></a>
+    <p class="gw-hint" aria-hidden="true">Move or tap anywhere to ping.</p>
+  </section>
+
+  <ol class="gw-soundings" aria-label="Six soundings, from the surface down">
+    <li class="gw-s" id="surface" data-depth="Surface">
+      <a class="gw-card" href="/toy/">
+        <span class="gw-mark">Surface</span>
+        <span class="gw-name">The safeguards toy</span>
+        <span class="gw-q">Switch a safeguard on. Watch the next wrong answer go somewhere else.</span>
+        <span class="gw-go">Play with it</span>
+      </a>
+    </li>
+    <li class="gw-s" data-depth="Shallows">
+      <a class="gw-card" href="/watch/">
+        <span class="gw-mark">Shallows</span>
+        <span class="gw-name">Watch</span>
+        <span class="gw-q" id="gw-watch-q">The same AI, inside different systems: a short narrated film.</span>
+        <span class="gw-go">Watch it</span>
+      </a>
+    </li>
+    <li class="gw-s" data-depth="Shelf">
+      <a class="gw-card" href="/explore/">
+        <span class="gw-mark">Shelf</span>
+        <span class="gw-name">Explore</span>
+        <span class="gw-q">The architecture around the AI, one safeguard at a time.</span>
+        <span class="gw-go">Explore it</span>
+      </a>
+    </li>
+    <li class="gw-s" data-depth="Slope">
+      <a class="gw-card" href="/play/">
+        <span class="gw-mark">Slope</span>
+        <span class="gw-name">The Authority Room</span>
+        <span class="gw-q">You decide what the AI may do alone. Then you live with it.</span>
+        <span class="gw-go">Take the chair</span>
+      </a>
+    </li>
+    <li class="gw-s" data-depth="Deep">
+      <a class="gw-card" href="/assurance/">
+        <span class="gw-mark">Deep</span>
+        <span class="gw-name">Assurance, for leaders</span>
+        <span class="gw-q">One failure, the safeguards around it, and the risk that remains.</span>
+        <span class="gw-go">Walk through it</span>
+      </a>
+    </li>
+    <li class="gw-s gw-s-abyss" data-depth="The deepest">
+      <section class="gw-socrates" id="socrates" aria-labelledby="gw-soc-h">
+        <p class="gw-mark">The deepest sounding · alpha</p>
+        <h2 id="gw-soc-h" class="gw-soc-h">Socrates. <span>Be questioned, not told.</span></h2>
+        <p class="gw-soc-lede">Socrates turns Claude Code into a strict tutor on the ideas behind the toy, the film, Explore and Assurance. It rarely explains; it asks. It makes you predict what the toy will do before you run it, and marks you against the toy&rsquo;s own rule.</p>
+        <figure class="gw-dialogue" aria-labelledby="gw-dialogue-cap">
+          <ol class="gw-echoes" id="gw-echoes">
+            <li class="gw-echo gw-echo-s"><span class="gw-who">Socrates</span> Before you switch anything on: where does the next wrong answer go?</li>
+            <li class="gw-echo gw-echo-y"><span class="gw-who">You</span> To a customer, I suppose.</li>
+            <li class="gw-echo gw-echo-s"><span class="gw-who">Socrates</span> And if a person checks each answer first?</li>
+            <li class="gw-echo gw-echo-y"><span class="gw-who">You</span> Then fewer reach customers&hellip; but someone has to do the checking.</li>
+            <li class="gw-echo gw-echo-s"><span class="gw-who">Socrates</span> Predict it. Then run the toy, and we will see.</li>
+          </ol>
+          <figcaption id="gw-dialogue-cap">An invented exchange, to show the style. The real tutor works from a fixed course and answer key.</figcaption>
+        </figure>
+        <ul class="gw-soc-links">
+          <li><a class="gw-soc-main" href="/socrates/">Start with Socrates</a> <span>the three files and how to begin</span></li>
+          <li><a href="https://github.com/dermdunc/soundings/tree/main/.claude/skills/socrates-gremlin">The skill, open source</a> <span>its rules, in the Soundings repository</span></li>
+          <li><a href="https://github.com/janestreet/agent_skills">Built on Jane Street&rsquo;s <code>socratic-tutor</code></a> <span>their method, used under its MIT licence</span></li>
+          <li><a href="https://en.wikipedia.org/wiki/Socratic_method">The Socratic method</a> <span>teaching by asking, after Socrates</span></li>
+        </ul>
+        <p class="gw-soc-alpha"><strong>Alpha:</strong> tried only by simulated learners, not yet by a person. It can get things wrong, and it is not an assessment of anyone.</p>
+      </section>
+    </li>
+  </ol>
+
+  <section class="gw-source" aria-labelledby="gw-src-h">
+    <h2 id="gw-src-h">Open all the way down.</h2>
+    <p>The site, its teaching models, its tests and Socrates are open source under the MIT licence; the narrated film and the voice are not. Read how it was built, check the models against the pages, or take it apart.</p>
+    <p class="gw-src-links"><a class="gw-src-main" href="https://github.com/dermdunc/soundings">Soundings on GitHub</a> <a href="/methodology/">How it was made</a></p>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>Soundings: engineering trust in AI. An alpha; a teaching piece, built by AI agents and directed by one person; every firm, fund, rule and figure is invented. The pages use no analytics and no cookies.</p>
+</footer>
+<script src="/shared/gateway.js"></script>
+</body>
+</html>

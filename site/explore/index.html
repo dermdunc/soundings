@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Explore · Soundings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/et.css">
+<link rel="stylesheet" href="/explore/explore.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/" aria-current="page">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<nav class="places" aria-label="Places in Explore">
+  <ul>
+    <li><a href="/explore/evaluate/">Evaluate</a></li>
+    <li><span class="later">Constrain <small>later</small></span></li>
+    <li><span class="later">Verify <small>later</small></span></li>
+    <li><span class="later">Oversee <small>later</small></span></li>
+    <li><span class="later">Observe <small>later</small></span></li>
+    <li><span class="later">Contain &amp; recover <small>later</small></span></li>
+    <li><a href="/explore/authority/" class="authority">Authority</a></li>
+  </ul>
+</nav>
+<main id="main" class="home wrap">
+  <div class="home-grid">
+    <div class="home-text">
+      <p class="plaque">Explore &middot; the operating view</p>
+      <h1>Same AI. Different system.</h1>
+      <p class="home-q" data-fill="question"></p>
+      <p class="plaque home-label" id="replay-label">The same <span data-fill="figure:population"></span> invented requests</p>
+      <div class="row" role="group" aria-labelledby="replay-label">
+        <button type="button" class="btn" data-mode="unchecked" aria-pressed="false">Unchecked</button>
+        <button type="button" class="btn" data-mode="engineered" aria-pressed="true">Engineered</button>
+      </div>
+      <p id="home-now" class="live" aria-live="polite"></p>
+      <table class="facts" id="home-table">
+        <caption class="sr-only">The same requests, unchecked and engineered</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Outcome</span></th><th scope="col" class="cur" data-col="unchecked">Unchecked</th><th scope="col" class="cur" data-col="engineered">Engineered</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="muted small">Fewer, not none, and more work for people. No row is a score, and the rows are not added up.</p>
+      <p class="thirty"><strong id="home-thirty">&ndash;</strong> would be wrong, whichever safeguards are fitted. Safeguards change how a mistake ends, not whether the AI makes it.</p>
+    </div>
+    <figure class="home-view">
+      <svg id="home-view"></svg>
+      <figcaption class="legend">
+        <span class="key"><i class="k k-sent"></i>sent by the AI</span>
+        <span class="key"><i class="k k-wrong"></i>an incorrect AI answer, sent, no harm</span>
+        <span class="key"><i class="k k-harm"></i>full harm</span>
+        <span class="key"><i class="k k-harm-lesser"></i>lesser harm: can still be put right in this picture; not put right</span>
+        <span class="key"><i class="k k-harm k-irrev"></i>a square red frame: harm that cannot be undone (full harm without a frame could have been undone, but nothing limited or noticed it)</span>
+        <span class="key"><i class="k k-harm-lesser k-x"></i>a cross on a harm mark: the harm came from an incorrect AI answer; without one, from a person&rsquo;s answer</span>
+        <span class="key"><i class="k k-held"></i>held, no answer yet</span>
+        <span class="key"><i class="k k-person"></i>answered by a person</span>
+        <span class="legend-note">Each place in the drawing opens its page. The places act side by side, all through the system&rsquo;s life: the drawing is not a pipeline. <span class="kind modelled">modelled</span> every count &middot; <span class="kind conceptual">conceptual</span> where each place sits &middot; <span class="kind illustrative">illustrative</span> where each mark sits</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section class="home-places" aria-labelledby="hp">
+    <h2 id="hp">Six groups of controls, around one decision</h2>
+    <p class="muted">Each group serves Authority: the decision to let the AI act alone, within bounds, for as long as the evidence still fits.</p>
+    <ul id="home-places" class="place-cards"></ul>
+  </section>
+
+  <section class="one-at-a-time" id="one-at-a-time" aria-labelledby="oat">
+    <h2 id="oat">One safeguard at a time</h2>
+    <p class="muted">Fit them one by one, or try a better AI instead. The same <span data-fill="figure:population"></span> requests each time.</p>
+    <div class="row" role="group" aria-labelledby="oat">
+      <button type="button" class="btn" data-switch="verification" aria-pressed="false">The second check</button>
+      <button type="button" class="btn" data-switch="detection" aria-pressed="false">Spotting mistakes afterwards</button>
+      <button type="button" class="btn" data-switch="containment" aria-pressed="false">The cap on what one answer can do</button>
+      <button type="button" class="btn" data-switch="authority" aria-pressed="false">Big decisions to a person</button>
+      <button type="button" class="btn" data-switch="improvement" aria-pressed="false">A better AI</button>
+    </div>
+    <p id="single-said" class="live" aria-live="polite"></p>
+    <table class="facts" id="single-table">
+      <caption class="sr-only">Nothing fitted, against your choice</caption>
+      <thead><tr><th scope="col"><span class="sr-only">Outcome</span></th><th scope="col">Nothing fitted</th><th scope="col">Your choice</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="onward" aria-labelledby="on">
+    <h2 id="on" class="sr-only">Where next</h2>
+    <a class="btn primary" href="/explore/evaluate/">Start with Evaluate: how do you know it does the job?</a>
+    <a class="btn" href="/play/">Play: take responsibility for the fourth fund</a>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>Soundings. Explore, first slice: part of the Soundings preview. Every figure on this page is computed in your browser from the teaching models; none measures anything real.</p>
+</footer>
+<script src="/models/control-model.js"></script>
+<script src="/models/central-model.js"></script>
+<script src="/models/gate-model.js"></script>
+<script src="/models/permit-model.js"></script>
+<script src="/shared/operating-view.js"></script>
+<script src="/explore/explore.js"></script>
+</body>
+</html>

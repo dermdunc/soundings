@@ -1,0 +1,130 @@
+/* Soundings gateway (owner, 2026-12-20). A descent through dark water: the canvas draws the sea, the seabed and sonar
+   pings (gateway.js); everything readable is HTML above it. Colours and type come from tokens.css. No inline styles:
+   gateway.js only toggles classes and sets a few custom properties through the CSSOM. */
+
+.gw { background: var(--notice-bg); color: var(--ink); overflow-x: hidden; }
+.gw-sea { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
+.gw .site-head, .gw-main, .gw .site-foot { position: relative; z-index: 2; }
+/* the alpha banner the build adds above every page sits over the sea, not under it */
+.gw .launch-banner { position: relative; z-index: 4; }
+.gw .site-head { background: linear-gradient(rgba(5,8,11,.85), rgba(5,8,11,0)); border-bottom: 0; }
+.gw .site-foot { background: rgba(5,8,11,.9); }
+
+/* the sounding line and its lead weight, dropping with the reader */
+.gw-line { position: fixed; top: 0; left: clamp(1rem, 6vw, 5rem); width: 1px; height: var(--gw-line, 12vh); z-index: 1;
+  background: linear-gradient(to bottom, rgba(201,164,92,0), var(--brass)); pointer-events: none; }
+.gw-lead { position: absolute; bottom: -14px; left: -5px; width: 11px; height: 16px; border-radius: 3px 3px 6px 6px;
+  background: var(--brass); box-shadow: 0 0 18px rgba(201,164,92,.6); }
+
+/* the depth gauge */
+.gw-gauge { position: fixed; right: clamp(.6rem, 2.5vw, 2rem); top: 50%; transform: translateY(-50%); z-index: 3;
+  display: grid; justify-items: end; gap: .35rem; font: 600 .7rem/1.2 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); pointer-events: none; }
+.gw-gauge-v { color: var(--sea-light); font-size: .78rem; min-width: 8ch; text-align: right; transition: color .4s; }
+.gw-gauge-track { width: 3px; height: 34vh; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.gw-gauge-fill { display: block; width: 100%; height: var(--gw-fill, 0%); background: linear-gradient(var(--sea-light), var(--brass)); }
+
+.gw-main { padding: 0 clamp(1.25rem, 8vw, 7rem) 0 clamp(2.5rem, 11vw, 9rem); }
+
+/* the hero */
+.gw-hero { min-height: calc(100vh - 7rem); display: flex; flex-direction: column; justify-content: center; max-width: 62rem; padding: 4rem 0 6rem; }
+.gw-kicker { font: 700 .78rem/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--brass); margin: 0 0 1.4rem; }
+.gw-title { font: 400 clamp(3.4rem, 11vw, 9.5rem)/.9 var(--display); letter-spacing: -.02em; margin: 0 0 2rem; }
+.gw-title span { display: block; }
+.gw-t1 { color: var(--ink-2); }
+.gw-t2 { color: var(--ink); text-shadow: 0 0 60px rgba(127,198,211,.35); }
+.gw-lede { font: 400 clamp(1.25rem, 2.4vw, 1.75rem)/1.35 var(--display); max-width: 34ch; margin: 0 0 1rem; color: var(--ink); }
+.gw-sub { font: 400 1.05rem/1.55 var(--text); max-width: 46ch; margin: 0 0 2.4rem; color: var(--ink-2); }
+.gw-drop { align-self: flex-start; display: inline-flex; gap: .6rem; align-items: center; padding: .95rem 1.6rem;
+  border: 1px solid var(--brass); border-radius: 999px; color: var(--brass); text-decoration: none;
+  font: 700 .95rem/1 var(--text); letter-spacing: .04em; background: rgba(201,164,92,.06);
+  transition: background .25s, color .25s, box-shadow .25s; }
+.gw-drop:hover, .gw-drop:focus-visible { background: var(--brass); color: var(--brass-ink); box-shadow: 0 0 40px rgba(201,164,92,.45); }
+.gw-hint { display: none; }
+.gw-js .gw-hint { display: block; }
+@media (prefers-reduced-motion: reduce) { .gw-js .gw-hint { display: none; } }
+.gw-js .gw-hint, .gw-hint { margin: 1.2rem 0 0; font: 500 .78rem/1 var(--mono); letter-spacing: .1em; color: var(--muted); }
+
+/* the soundings */
+.gw-soundings { list-style: none; margin: 0; padding: 0; display: grid; gap: 34vh; padding-bottom: 20vh; }
+.gw-s { position: relative; max-width: 40rem; }
+.gw-s:nth-child(even) { margin-left: auto; }
+.gw-s::before { content: ""; position: absolute; left: calc(-1 * clamp(1.5rem, 5vw, 4rem)); top: 1.6rem; width: clamp(1rem, 4vw, 3.2rem);
+  height: 1px; background: var(--rule); }
+.gw-s:nth-child(even)::before { display: none; }
+
+.gw-card { display: grid; gap: .55rem; padding: 2rem 2.1rem 1.8rem; border: 1px solid var(--rule); border-radius: 18px;
+  background: linear-gradient(160deg, rgba(21,29,39,.92), rgba(10,14,19,.86)); color: var(--ink); text-decoration: none;
+  box-shadow: var(--shadow); backdrop-filter: blur(3px);
+  transition: opacity .9s var(--ease, ease), transform .9s var(--ease, ease), filter .9s, border-color .3s, box-shadow .3s; }
+/* hidden until pinged, only when the script runs: without it every card is simply there */
+.gw-js .gw-card { opacity: .18; transform: translateY(40px) scale(.97); filter: blur(2px); }
+.gw-js .gw-s.is-pinged .gw-card { opacity: 1; transform: none; filter: none; }
+.gw-card:hover, .gw-card:focus-visible { border-color: var(--sea-light); box-shadow: 0 0 0 1px var(--sea-light), 0 30px 80px rgba(47,129,146,.35); }
+.gw-mark { font: 700 .72rem/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--sea-light); margin: 0; }
+.gw-name { font: 400 clamp(1.8rem, 3.6vw, 2.6rem)/1.05 var(--display); }
+.gw-q { font: 400 1.05rem/1.5 var(--text); color: var(--ink-2); }
+.gw-go { margin-top: .6rem; font: 700 .9rem/1 var(--text); color: var(--brass); }
+.gw-go::after { content: " \2192"; transition: margin .25s; }
+.gw-card:hover .gw-go::after { margin-left: .35rem; }
+
+/* the abyss: Socrates */
+.gw-s-abyss { max-width: 56rem; margin: 0 auto !important; }
+.gw-s-abyss::before { display: none; }
+.gw-socrates { position: relative; padding: clamp(2rem, 5vw, 4rem); border-radius: 26px; border: 1px solid rgba(201,164,92,.45);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(201,164,92,.12), rgba(5,8,11,.94) 60%);
+  box-shadow: 0 0 120px rgba(201,164,92,.18), var(--shadow);
+  transition: opacity 1.1s var(--ease, ease), transform 1.1s var(--ease, ease); }
+.gw-js .gw-socrates { opacity: .18; transform: translateY(50px); }
+.gw-js .gw-s.is-pinged .gw-socrates { opacity: 1; transform: none; }
+.gw-socrates .gw-mark { color: var(--brass); }
+.gw-soc-h { font: 400 clamp(2.6rem, 6.5vw, 5rem)/.95 var(--display); margin: .9rem 0 1.2rem; }
+.gw-soc-h span { display: block; color: var(--sea-light); font-size: .52em; margin-top: .5rem; }
+.gw-soc-lede { font: 400 1.15rem/1.55 var(--text); max-width: 52ch; color: var(--ink); margin: 0 0 2rem; }
+
+.gw-dialogue { margin: 0 0 2rem; padding: 1.4rem 1.5rem; border-left: 2px solid var(--brass); background: rgba(0,0,0,.35); border-radius: 0 14px 14px 0; }
+.gw-echoes { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.gw-echo { font: 400 1.05rem/1.45 var(--display); opacity: 1; transition: opacity .7s, transform .7s; }
+.gw-js .gw-echo { opacity: 0; transform: translateX(-12px); }
+.gw-js .gw-echo.is-heard { opacity: 1; transform: none; }
+.gw-echo-y { padding-left: 2.2rem; color: var(--ink-2); }
+.gw-who { display: inline-block; min-width: 6.4rem; font: 700 .7rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--brass); }
+.gw-echo-y .gw-who { color: var(--sea-light); min-width: 3.2rem; }
+.gw-dialogue figcaption { margin-top: 1rem; font: 400 .82rem/1.4 var(--text); color: var(--muted); }
+
+.gw-soc-links { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: .7rem; }
+.gw-soc-links li { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: baseline; }
+.gw-soc-links a { color: var(--ink); font-weight: 700; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+.gw-soc-links a:hover { color: var(--brass); }
+.gw-soc-links span { color: var(--muted); font-size: .9rem; }
+.gw-soc-links .gw-soc-main { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; background: var(--brass); color: var(--brass-ink);
+  text-decoration: none; box-shadow: 0 0 40px rgba(201,164,92,.35); }
+.gw-soc-links .gw-soc-main:hover { color: var(--brass-ink); box-shadow: 0 0 60px rgba(201,164,92,.6); }
+.gw-soc-alpha { margin: 0; font: 400 .9rem/1.5 var(--text); color: var(--ink-2); }
+.gw-soc-alpha strong { color: var(--held); }
+
+/* open source */
+.gw-source { max-width: 46rem; margin: 0 auto; padding: 14vh 0 18vh; text-align: center; }
+.gw-source h2 { font: 400 clamp(2.2rem, 5vw, 3.6rem)/1 var(--display); margin: 0 0 1rem; }
+.gw-source p { color: var(--ink-2); font-size: 1.05rem; line-height: 1.55; }
+.gw-src-links { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; justify-content: center; align-items: center; margin-top: 1.8rem; }
+.gw-src-links a { color: var(--ink); font-weight: 700; text-underline-offset: 4px; text-decoration-color: var(--brass); }
+.gw-src-links .gw-src-main { padding: .85rem 1.5rem; border: 1px solid var(--ink-2); border-radius: 999px; text-decoration: none; }
+.gw-src-links .gw-src-main:hover { border-color: var(--brass); color: var(--brass); }
+
+.gw a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+/* the gauge would sit over right-hand cards on narrower screens (review, 2026-12-20) */
+@media (max-width: 1100px) { .gw-gauge { display: none; } }
+@media (max-width: 760px) {
+  .gw-soundings { gap: 18vh; }
+  .gw-s:nth-child(even) { margin-left: 0; }
+  .gw-s::before { display: none; }
+  .gw-echo-y { padding-left: 1rem; }
+  .gw-who { display: block; margin-bottom: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gw-card, .gw-socrates, .gw-echo { transition: none; }
+  .gw-js .gw-card, .gw-js .gw-socrates { opacity: 1; transform: none; filter: none; }
+  .gw-js .gw-echo { opacity: 1; transform: none; }
+}

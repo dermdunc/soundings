@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Watch · Soundings</title>
+<meta name="description" content="A film of about two minutes, shown as a preview animatic: the same AI inside different systems, the controls around it, and the authority to let it act alone. Narrated and captioned. Everything in it is invented.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body class="route-watch">
+<a class="skip" href="#main">Skip to the film</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/" aria-current="page">Watch</a></li>
+      <li><a href="/explore/">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+
+<main id="main">
+  <section class="theatre" aria-labelledby="watch-h">
+    <div class="theatre-head">
+      <p class="kicker">Watch · about 2 minutes 5 seconds</p>
+      <h1 id="watch-h">The same AI, inside different systems</h1>
+      <p class="preview" id="preview-note"><strong>Preview: an animatic, not the final film.</strong> The pictures are placeholders drawn to time the story and its narration; the final render is still to come.</p>
+    </div>
+
+    <figure class="player" id="player">
+      <!-- One edition (landscape, 16:9). preload="none" and no poster in the markup: watch.js sets the poster and lets the
+           browser fetch the film's metadata, except under reduced motion, where nothing of the film loads until asked. -->
+      <video id="film" controls playsinline preload="none" aria-describedby="preview-note film-note">
+        <source src="media/engineering-trust-watch-v71.mp4" type="video/mp4">
+        <track kind="captions" src="media/engineering-trust-watch-v71.vtt" srclang="en" label="English (also shown in the picture)">
+        <p>Your browser cannot play this film. The <a href="#transcript">narration and scene descriptions</a> below carry the same argument.</p>
+      </video>
+      <figcaption id="film-note">The film is narrated and captioned: every spoken line also appears in the picture and in the captions, so nothing is lost with the sound off. The other sounds are synthesised atmosphere. Narration: the author&rsquo;s voice, recreated with an AI voice model.</figcaption>
+    </figure>
+
+    <p class="film-key">Across Soundings, a cross marks an incorrect AI answer, and only that: in the film, whether or not a check stopped it. Harm has its own marks in Explore and the Assurance walkthrough: solid for full harm, hatched for lesser harm, and a square red frame, separately, where harm cannot be undone.</p>
+    <p class="film-missing" id="film-missing" hidden><img src="/watch/poster-fallback.jpg" width="960" height="540" alt="The film's opening frame: a ship's hold with crates, before the breach."> The film could not be loaded here. The narration and scene descriptions below carry the same argument, word for word.</p>
+    <div class="toolbar" id="toolbar">
+      <button type="button" id="fullscreen" class="fs" hidden>Full screen</button>
+      <a class="totext" href="#transcript">Read it instead</a>
+    </div>
+    <p class="reduced-note" id="reduced-note" hidden>Your device asks for reduced motion, so the film is shown as nine stills with their text. <button type="button" id="show-film">Show the film anyway</button></p>
+  </section>
+
+  <section class="onward" aria-labelledby="onward-h">
+    <h2 id="onward-h" tabindex="-1">Where to go next</h2>
+    <ul class="routes">
+      <li><a href="/explore/"><span class="r-name">Explore the architecture</span><span class="r-what">The six groups of controls around the authority decision, and what each cannot guarantee. In this preview, two places are built: Evaluate and Authority.</span></a></li>
+      <li><a href="/play/"><span class="r-name">Play the Authority Room</span><span class="r-what">Make the decisions yourself: a new fund suspends the permit, you test it, decide what the AI may still do, supervise a shift and sign the handover.</span></a></li>
+      <li><a href="/assurance/"><span class="r-name">Walk through the assurance</span><span class="r-what">An exploratory walkthrough for leaders: the reliability engineer's starting point, the control model, one failure in an invented fund firm, and the decision about what risk remains.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="transcript" id="transcript" aria-labelledby="transcript-h">
+    <h2 id="transcript-h">The film as text</h2>
+    <p class="lede">Each scene&rsquo;s narration, word for word as it is spoken and shown on screen, and what the picture shows. The pictures are the animatic&rsquo;s placeholders.</p>
+    <ol class="scenes">
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-1.jpg" width="960" height="540">
+        <p class="cap">A breach. Nothing stops it spreading.</p>
+        <p class="pic">Inside a ship&rsquo;s breached hold, water pours in and crosses the open door in the bulkhead into the next hold. Pulling back, the flood spreads hold by hold until the ship settles low in the sea. Labelled: an analogy, a ship&rsquo;s bulkheads.</p>
+      </li>
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-2.jpg" width="960" height="540">
+        <p class="cap">Engineers assume failure. They catch it early, and limit the blast radius. The same thinking applies to AI.</p>
+        <p class="pic">The sunken ship dissolves into the same ship as designed, then into a blueprint with one hold outlined as the blast radius. Its lines move into an operating view: the hold becomes the compartment around an invented fund firm&rsquo;s fund information assistant, and the bulkhead&rsquo;s door becomes the check on its answers. Labelled: Site Reliability Engineering. No permit has been granted yet, so people answer the customers&rsquo; questions.</p>
+      </li>
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-3.jpg" width="960" height="540">
+        <p class="cap">An invented fund firm wants its AI to answer customers, and one day act for them. Unchecked, mistakes reach customers. Check every answer, and people become the bottleneck. Human approval is not a guarantee.</p>
+        <p class="pic">Questions flow to people. Then two common extremes side by side, labelled as not the only options. Unchecked: answers go straight out, and a wrong one reaches a customer. Every answer checked by a person: a queue builds at one reviewer, who stamps a wrong answer approved, and it reaches a customer.</p>
+      </li>
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-4.jpg" width="960" height="540">
+        <p class="cap">First, evals. One question. One answer. Checked against the record. Then four hundred. Nine wrong. Evidence, not a guarantee. The owner grants bounded authority. Personal advice stays with people.</p>
+        <p class="pic">A close-up of one eval: the question &ldquo;What is the yearly charge on the Harbour fund?&rdquo;, the AI&rsquo;s answer of &pound;40, and the fund register&rsquo;s record of &pound;55. The mismatch lights: Wrong. Pulling back, one result becomes 400 questions about the three funds, 9 of them wrong, against a target of no more than 3 wrong answers for every 100 questions. The owner grants a permit to answer without a person, In force, for product questions about the three funds, and only then do the AI&rsquo;s answers reach customers. A personal-advice question goes to a person: never on this permit.</p>
+      </li>
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-5.jpg" width="960" height="540">
+        <p class="cap">In operation, runtime checks stop some wrong answers. Big decisions go to a person. A supervisor watches, and can pause.</p>
+        <p class="pic">Along the answer path, runtime verification stops one wrong draft, while another wrong answer passes it, marked missed. A big decision goes to a person and is approved. A supervisor&rsquo;s console watches and can pause. A note says online evals of samples of live answers are named here, not simulated.</p>
+      </li>
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-6.jpg" width="960" height="540">
+        <p class="cap">A fourth fund launches. The existing evidence doesn't cover it. By the firm's rule, the permit is suspended. Permission is not permanent.</p>
+        <p class="pic">A fourth fund launches and its bar grows; a rule detects that the evidence does not cover it. The flow freezes for a second in silence, and the permit&rsquo;s stamp lands: Suspended. Answers drafted under the permit are held and every new question goes to people. Answers sent before the stamp are still on their way, labelled Previously sent, because suspension stops new releases and does not undo earlier ones. No new AI answer is released while the permit is suspended.</p>
+      </li>
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-7.jpg" width="960" height="540">
+        <p class="cap">Targeted evals test the new fund. Only sixty questions tested. Four wrong. The requirements aren't met. The owner restores authority for the three tested funds only.</p>
+        <p class="pic">The same close-up, on the new fund, ends Wrong. Pulling back: 60 questions about the new fund, 4 wrong, against at least 200 required, with the note that the two tests asked about different funds, so their results are not compared. The capability owner decides and restores the permit for the three tested funds only; its stamp turns to Restricted. A note says regression evals on those three funds are assumed here, not run.</p>
+      </li>
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-8.jpg" width="960" height="540">
+        <p class="cap">Useful service continues. Risk remains. Safer does not mean safe. Authority stays conditional.</p>
+        <p class="pic">Dawn on the same view. The assistant answers about the three tested funds and new-fund questions go to people, under the note that useful service is kept where the evidence still holds, if the stated assumption does. One wrong answer about a tested fund still reaches a customer, marked Risk remains. The compartment is labelled as the blast radius, and the Restricted permit is highlighted.</p>
+      </li>
+      <li>
+        <img alt="" data-src="media/engineering-trust-watch-v71-scene-9.jpg" width="960" height="540">
+        <p class="cap">The same breach. This time, it is contained. Same failure. Different consequences. Same AI. Different system. Engineering Trust. Responsible autonomy, engineered.</p>
+        <p class="pic">Back to the ship and the same breach, but this time the water stops at the bulkhead: Bulkhead holds. Pulling back to the ship afloat with one hold flooded, a caveat appears on its own: an analogy; containment limits the damage, it does not guarantee survival, and not every control is a bulkhead. The two ships side by side, No containment and The same breach, contained; the closing titles; then the end card, with two ways on: explore the architecture, play the Authority Room.</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Soundings (engineering trust in AI) is an Agentic Tekton product. Everything in it is invented: a teaching piece, not guidance or assurance. This page and its film were checked by AI reviewers and automated tests; no person outside the project has reviewed them, and the film is a preview.</p>
+</footer>
+<script src="watch.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evaluate · Explore · Soundings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/et.css">
+<link rel="stylesheet" href="/explore/explore.css">
+</head>
+<body data-page="evaluate">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/" aria-current="page">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<nav class="places" aria-label="Places in Explore">
+  <ul>
+    <li><a href="/explore/evaluate/" aria-current="page">Evaluate</a></li>
+    <li><span class="later">Constrain <small>later</small></span></li>
+    <li><span class="later">Verify <small>later</small></span></li>
+    <li><span class="later">Oversee <small>later</small></span></li>
+    <li><span class="later">Observe <small>later</small></span></li>
+    <li><span class="later">Contain &amp; recover <small>later</small></span></li>
+    <li><a href="/explore/authority/" class="authority">Authority</a></li>
+  </ul>
+</nav>
+<main id="main" class="place wrap">
+  <div class="place-head">
+    <div>
+      <p class="plaque"><span data-fill="group:evaluate:name"></span> &middot; <span data-fill="group:evaluate:sre"></span></p>
+      <h1>How do you know it does the job?</h1>
+    </div>
+    <svg class="mini" data-mini="evaluate" id="mini-evaluate"></svg>
+  </div>
+
+  <section class="stage" id="ev-stage" data-view="one" aria-labelledby="ev-exp">
+    <h2 id="ev-exp" class="step-title"><span class="plaque">1 &middot; Experience</span> One eval, then the whole test</h2>
+    <div class="stage-controls">
+      <div class="row" role="group" aria-label="Steps">
+        <button type="button" class="btn" data-step="one">One eval</button>
+        <button type="button" class="btn" data-step="all">Pull back: the whole test</button>
+      </div>
+      <div class="row presses" role="group" aria-labelledby="press-label">
+        <span class="plaque" id="press-label">Press on the evidence</span>
+        <button type="button" class="btn" data-press="coverage">A fund not in the test</button>
+        <button type="button" class="btn" data-press="newfund">Evidence for the new fund</button>
+        <button type="button" class="btn" data-press="reference">The reference</button>
+        <button type="button" class="btn" data-press="independence">Who marked it</button>
+        <button type="button" class="btn" data-press="expected">What it should not answer</button>
+      </div>
+    </div>
+    <p class="sr-only" id="ev-stage-live" aria-live="polite"></p>
+
+    <div class="ev-one">
+      <div class="ev-panels">
+        <div class="card"><p class="plaque">Example question</p><p class="ev-big" id="ev-asks"></p></div>
+        <div class="card ev-wrong"><p class="plaque">The AI&rsquo;s answer</p><p class="ev-big" id="ev-draft"></p></div>
+        <div class="card ev-record"><p class="plaque">The record</p><p class="ev-big" id="ev-record"></p></div>
+      </div>
+      <p class="ev-result"><span class="ev-mark" aria-hidden="true"></span><strong>Wrong.</strong> <span id="ev-gap"></span></p>
+      <p class="muted">One example question, illustrative of the kind tested. <span class="kind illustrative">illustrative</span> It is not one of the test results below: the test keeps no link from this case to them.</p>
+      <div class="ev-ref notice"><span class="kind conceptual" id="ev-ref-kind">conceptual</span> <span id="ev-ref-text"></span></div>
+    </div>
+
+    <div class="ev-all">
+      <p class="ev-count" id="ev-count"></p>
+      <div class="ev-marks" id="ev-marks" aria-hidden="true"></div>
+      <p class="ev-legend muted"><span class="key"><i class="k k-sent"></i>right</span> <span class="key"><i class="k k-wrong"></i>an incorrect AI answer</span> <span class="key"><i class="k k-empty"></i>a place the size rule asks for, with no question in it</span></p>
+      <p id="ev-about"></p>
+      <p id="ev-rule" class="muted"></p>
+      <p class="ev-verdict"><strong id="ev-verdict"></strong> <span class="kind modelled" id="ev-kind">modelled</span></p>
+      <p id="ev-uncertain" class="muted"></p>
+    </div>
+  </section>
+
+  <section class="understand" aria-labelledby="ev-und">
+    <h2 id="ev-und" class="step-title"><span class="plaque">2 &middot; Understand</span> Three purposes of evals, and a check that is not one</h2>
+    <div class="purposes">
+      <div class="card"><p class="plaque" data-fill="term:offline"></p><p data-fill-example="0"></p><p><span class="kind modelled">modelled here</span> the first test, and the new fund&rsquo;s test</p></div>
+      <div class="card"><p class="plaque" data-fill="term:online"></p><p data-fill-example="1"></p><p><span class="kind conceptual">named, not simulated</span></p></div>
+      <div class="card"><p class="plaque" data-fill="term:regression"></p><p data-fill-example="2"></p><p><span class="kind assumed">assumed, not run</span> in the permit&rsquo;s decision on the three funds</p></div>
+      <div class="card adjacent"><p class="plaque" data-fill="term:runtime"></p><p>A check on one answer before it goes out. It is not an eval of how well the AI does the job: it decides what happens to one case.</p><p>It belongs to Verify (a later place).</p></div>
+    </div>
+    <p class="lead">One case shows what a mistake looks like. Many cases are evidence about the kinds of question tested. Neither is a guarantee about the next answer.</p>
+    <div class="strip">
+      <div><p class="plaque">Changes</p><p>What is known about how often the AI gets it wrong, and on which kinds of question.</p></div>
+      <div><p class="plaque">Costs</p><p>Questions written and marked against a kept reference, and running them again after every relevant change.</p></div>
+      <div><p class="plaque">Cannot guarantee</p><p data-fill="group:evaluate:notGuarantee"></p></div>
+      <div><p class="plaque">In SRE terms</p><p><span data-fill="group:evaluate:sre"></span>. The comparison stops where the test does not represent the questions asked: a new fund is a new population.</p></div>
+    </div>
+    <p class="permit-line"><span class="plaque">Line to the permit</span> <span data-fill="group:evaluate:authority"></span> <a href="/explore/authority/">Authority</a></p>
+  </section>
+
+  <section class="apply" aria-labelledby="ev-app">
+    <h2 id="ev-app" class="step-title"><span class="plaque">3 &middot; Apply</span> Before you rely on an eval result, ask</h2>
+    <ol class="ask">
+      <li>Which questions does the test represent, and which does it leave out?</li>
+      <li>Are there enough of them, against a threshold set before the test ran?</li>
+      <li>What is the reference, who keeps it, and which version was used?</li>
+      <li>Who wrote the questions and who marked the answers?</li>
+      <li>Does it check what the AI should pass to a person, as well as facts?</li>
+      <li>Has it been run again since the last change that matters?</li>
+    </ol>
+    <div class="onward">
+      <a class="btn primary" href="/play/">Play: decide on this evidence when the fourth fund launches</a>
+      <a class="btn" href="/explore/evaluate/notes/">Bench notes: the model&rsquo;s rules</a>
+      <a class="btn" href="/assurance/#evaluate">The Assurance walkthrough follows one fault through four kinds of evidence</a>
+      <a class="btn" href="/explore/authority/">Next: Authority</a>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>Soundings. Explore, first slice: part of the Soundings preview. Every figure on this page is computed in your browser from the teaching models; none measures anything real.</p>
+</footer>
+<script src="/models/control-model.js"></script>
+<script src="/models/central-model.js"></script>
+<script src="/models/gate-model.js"></script>
+<script src="/models/permit-model.js"></script>
+<script src="/shared/operating-view.js"></script>
+<script src="/explore/explore.js"></script>
+</body>
+</html>

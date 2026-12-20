@@ -1,0 +1,7 @@
+{
+ "comment": "The Watch film's media release, which every Engineering Trust site release pins at watch/media/. The owner sets approved: true only after reviewing the film (docs/deployment/video-content-review.md) and uploading it with the infra-lab Static Asset Publisher (docs/deployment/runbook.md step 3). mediaId and publisherManifestSha256 come from `npm run release:public -- media`. Until approved, site releases can only be audited (--check-only). Upload is not disclosure; only promotion makes anything public, and promoted videos are never deleted by the tooling.",
+ "approved": true,
+ "mediaId": "m-8e78fd842397",
+ "publisherManifestSha256": "0c585a724c6b4f4002c7d64486c1f5d0f5d0818150124899ba54a320c1a0017b",
+ "note": "2026-12-19: owner approved the v7.1 animatic (owner voice) for release. mediaId and sha from a local `release-public.mjs media` run on the film folder; identical to the 2026-12-13 dry run. approved stays false until the owner uploads it (runbook step 3), so no release can pin a film that is not there yet. 2026-12-20: owner uploaded it with the Static Asset Publisher (result PASS, release m-8e78fd842397; receipt kept private); approved set true for the alpha go-live."
+}

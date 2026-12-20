@@ -1,0 +1,13 @@
+html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: #03070b; color: var(--ink); }
+#sea { position: absolute; inset: 0; }
+.line { position: absolute; left: 92px; top: 0; width: 1px; height: 470px; background: linear-gradient(rgba(201,164,92,0), var(--brass)); }
+.line span { position: absolute; bottom: -16px; left: -6px; width: 13px; height: 18px; border-radius: 3px 3px 7px 7px; background: var(--brass); box-shadow: 0 0 22px rgba(201,164,92,.7); }
+main { position: absolute; left: 150px; top: 86px; width: 980px; }
+.kicker { margin: 0 0 22px; font: 700 18px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+h1 { margin: 0 0 26px; font: 400 150px/.9 var(--display); letter-spacing: -.02em; text-shadow: 0 0 70px rgba(127,198,211,.35); }
+h1 span { color: var(--ink-2); }
+.lede { margin: 0 0 30px; max-width: 760px; font: 400 25px/1.4 var(--display); color: var(--ink); }
+.depths { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.depths li { padding: 9px 18px; border: 1px solid var(--rule); border-radius: 999px; font: 700 16px/1 var(--text); color: var(--sea-light); background: rgba(10,14,19,.7); }
+.depths .soc { border-color: var(--brass); color: var(--brass-ink); background: var(--brass); box-shadow: 0 0 30px rgba(201,164,92,.45); }
+.foot { position: absolute; right: 56px; bottom: 34px; margin: 0; font: 600 15px/1 var(--mono); letter-spacing: .12em; color: var(--muted); }

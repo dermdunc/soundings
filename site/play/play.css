@@ -1,0 +1,155 @@
+/* Play P1. Layout only; components are in /shared/et.css. */
+.playbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding: .5rem var(--gutter); border-bottom: 1px solid var(--rule); background: var(--bg-2); }
+.phases { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.phases li { padding: .35rem .6rem; border: 1px solid var(--rule); border-radius: 3px; font: 700 .7rem/1.2 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.phases li.done { color: var(--ink-2); }
+.phases li.done::after { content: ' \2713'; }
+.phases li.now { background: var(--brass); color: var(--brass-ink); border-color: var(--brass); }
+.job { margin: 0; font-size: .92rem; color: var(--ink-2); }
+.job .plaque { margin-right: .4rem; }
+
+.room { max-width: 92rem; margin: 0 auto; padding: 1rem var(--gutter) 2.5rem; }
+.room-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(22rem, 1fr); gap: 1.5rem; align-items: start; }
+.room-view { margin: 0; }
+.room-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); margin-top: .3rem; }
+.room-state { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; margin-top: .8rem; font-size: .88rem; color: var(--ink-2); }
+.room-state ul { margin: .25rem 0 0; padding-left: 1rem; }
+.room-state li + li { margin-top: .2rem; }
+.room-state li.fault { color: var(--held); font-weight: 600; }
+#permit-said-box { grid-column: 1 / -1; border-top: 1px dashed var(--rule); padding-top: .5rem; }
+.panel h1 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin: .35rem 0 .5rem; }
+.panel h1:focus { outline: none; }
+.panel > * + * { margin-top: .6rem; }
+.said { color: var(--ink); }
+.said:empty { display: none; }
+#panel-body > * + * { margin-top: .6rem; }
+.strong { font-weight: 600; }
+.choices { display: grid; gap: .45rem; margin-top: 1rem; }
+.choices .group { display: grid; gap: .4rem; margin-top: .4rem; }
+.lines { margin: .3rem 0 0; padding-left: 1.1rem; }
+.lines li + li { margin-top: .25rem; }
+.lines.decision li { font-size: .98rem; }
+.closeup { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+.closeup .card { padding: .6rem .7rem; }
+.closeup .big { font: 500 .98rem/1.3 var(--display); margin-top: .25rem; }
+.closeup .wrong { border-color: var(--ink); border-style: dashed; }   /* incorrect, not harm (owner, 2026-12-13) */
+.closeup .record { background: var(--ink); color: var(--bg); }
+.closeup .record .plaque { color: var(--brass-ink); }
+.chain { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.chain li { border: 1px solid var(--ink-2); border-radius: 4px; padding: .4rem .6rem; font-size: .9rem; color: var(--ink-2); }
+.chain .plaque { display: block; }
+.beat { font-size: .9rem; color: var(--ink-2); border-left: 3px solid var(--brass); padding-left: .6rem; }
+.record { border: 1px dashed var(--rule); border-radius: 6px; padding: .7rem .8rem; }
+.record.open { border-style: solid; border-color: var(--brass); background: var(--bg-2); }
+.rec-list { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .35rem; max-height: 17rem; overflow: auto; }
+.rec-list li { padding: .4rem .5rem; border: 1px solid var(--rule); border-radius: 4px; font-size: .9rem; }
+.rec-list .q { color: var(--ink); }
+.rec-list .who { color: var(--ink-2); }
+.rec-list li.ai_outside { border-color: var(--held); }
+.rec-list li.ai_outside .scope { color: var(--held); }
+.assume summary { cursor: pointer; color: var(--ink-2); font-size: .9rem; }
+.assume ul { font-size: .88rem; color: var(--ink-2); }
+.kinds { display: grid; gap: .45rem; }
+.card.outside { border-color: var(--held); }
+.card.previous { border-style: dashed; }
+.card.signed { border-color: var(--brass); margin-top: 1rem; }
+#after .row { margin-top: .8rem; }
+.ledger { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 1.4rem; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.ledger > div { background: var(--bg-2); padding: .8rem .9rem; }
+.ledger p:not(.plaque) { font-size: .9rem; color: var(--ink-2); margin-top: .3rem; }
+.ledger[hidden] { display: none; }
+
+/* legend keys */
+.k { display: inline-block; width: .8em; height: .8em; flex: none; }
+.k-sent { background: var(--well); border-radius: 50%; }
+.k-waiting { border: 2px solid var(--person); }
+.k-boundary { width: .25em; background: var(--barred); }
+.k-outside { background: var(--well); border-radius: 50%; outline: 2px dashed var(--held); outline-offset: 2px; }
+
+/* a case that has just gone through */
+@media (prefers-reduced-motion: no-preference) {
+  .ov-new { animation: arrive .6s var(--ease) both; transform-box: fill-box; transform-origin: center; }
+  @keyframes arrive { from { opacity: 0; transform: translateX(-30px) scale(.6); } }
+}
+@media (max-width: 64rem) { .room-grid { grid-template-columns: 1fr; } .ledger { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 40rem) { .closeup { grid-template-columns: 1fr; } .room-state { grid-template-columns: 1fr; } .ledger { grid-template-columns: 1fr; } }
+
+.key[hidden] { display: none; }
+/* in the shift the actions come straight after what just happened; the record and assumptions follow */
+.panel { display: flex; flex-direction: column; }
+.panel:is([data-ph="prologue"], [data-ph="change"], [data-ph="decision"], [data-ph="shift"]) #choices { order: 1; margin-top: .4rem; }
+.panel:is([data-ph="prologue"], [data-ph="change"], [data-ph="decision"], [data-ph="shift"]) #panel-body { order: 2; margin-top: 1rem; }
+.panel[data-ph="shift"] .choices { grid-template-columns: 1fr 1fr; }
+.panel[data-ph="shift"] #choices-label { grid-column: 1 / -1; }
+
+.room-grid { grid-template-areas: "view panel" "state panel"; }
+.room-view { grid-area: view; } .room-state { grid-area: state; } .panel { grid-area: panel; }
+@media (max-width: 64rem) { .room-grid { grid-template-areas: "view" "panel" "state"; } }
+.lines.fault li { color: var(--held); font-weight: 600; }
+.assume-inline { font-size: .85em; margin: .25rem 0 .5rem; }
+.record-all summary { cursor: pointer; }
+.record-all .rec-list { margin-top: .5rem; }
+
+/* a choice must read as something to press: brass edge, an arrow, a clear hover and focus */
+.panel .btn.choice { border-color: var(--brass); position: relative; padding-right: 2.4rem; text-align: left; cursor: pointer; }
+.panel .btn.choice::after { content: "\2192"; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--brass); font-size: 1.2rem; }
+.panel .btn.choice[aria-pressed]::after { content: none; }
+.panel .btn.choice:hover { background: var(--bg-2); }
+.panel .btn.choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* a chosen pick is marked with a tick on a quiet ground, so it never looks like the Sign button (playtest 2026-12-04) */
+.panel .btn.choice[aria-pressed="true"] { background: var(--bg-2); color: var(--ink); border: 2px solid var(--brass); }
+.panel .btn.choice[aria-pressed="true"]::before { content: "\2713\00a0"; color: var(--brass); font-weight: 700; }
+.panel .btn.choice.primary { background: var(--brass); color: var(--brass-ink); }
+/* once signed, the note and the ways back come first */
+.panel[data-ph="signed"] #choices { order: 1; margin-top: .4rem; }
+.panel[data-ph="signed"] #panel-body { order: 2; margin-top: 1rem; }
+.card.signed:focus { outline: 2px solid var(--brass); outline-offset: 2px; }
+#contradicted:not(:empty), #assumption-box { margin-top: .6rem; }
+#assumption-box .plaque { margin-bottom: .2rem; }
+
+/* ---- staging (INT-2026-12-14-001) ---- */
+.room-legend b { font-weight: 600; color: var(--ink); }
+.small { font-size: .82rem; }
+/* the record: the player checks what the AI sent; an unchecked answer carries no scope colour */
+.check-ask { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: .4rem 0 .2rem; color: var(--ink); font-weight: 600; font-size: .92rem; }
+.rec-list li.ai { border-color: var(--rule); }
+.rec-list li .judge { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
+.rec-list li .btn.check { display: inline-block; padding: .3rem .6rem; font-size: .82rem; border-color: var(--brass); cursor: pointer; }
+.rec-list li .btn.check:focus-visible, .btn.quiet:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.rec-list .scope:focus { outline: 2px solid var(--brass); outline-offset: 2px; }
+.btn.quiet { padding: .2rem .55rem; font-size: .8rem; font-weight: 500; background: none; color: var(--ink-2); border-color: var(--rule); cursor: pointer; }
+.card.person { border-left: 3px solid var(--person); }
+.card.waiting { border-left: 3px solid var(--person); }
+/* the ending leads with what watching did and did not do */
+.lesson { border-left: 3px solid var(--brass); padding: .2rem 0 .2rem .8rem; }
+.lesson .lead { font: 500 1.25rem/1.3 var(--display); color: var(--ink); margin: 0 0 .3rem; }
+.lesson p + p { margin-top: .35rem; }
+.full-note > summary { cursor: pointer; }
+.full-note[open] > summary { margin-bottom: .6rem; }
+.full-note > * + * { margin-top: .6rem; }
+#after > * + * { margin-top: .6rem; }
+#after { order: 3; }
+/* the handover takes the full width above the drawing, so the picks sit side by side on the first screen */
+.room:is([data-ph="handover"], [data-ph="signed"]) .room-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "panel panel" "view state"; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.2rem; }
+.picks .group { margin-top: 0; }
+.picks .btn.choice { padding-top: .45rem; padding-bottom: .45rem; font-size: .92rem; }
+.panel[data-ph="handover"] #choices { margin-top: .6rem; }
+
+/* phones: one step shown, one column of choices, and no text inside the drawing (the legend carries the counts and
+   the lists beside it carry the rules); at this width the drawing's labels would render at about 5 px */
+@media (max-width: 40rem) {
+  .playbar { padding-top: .35rem; padding-bottom: .35rem; }
+  .phases li:not(.now) { display: none; }
+  .job { font-size: .85rem; }
+  #room-view text { display: none; }
+  .panel[data-ph="shift"] .choices { grid-template-columns: 1fr; }
+  .picks { grid-template-columns: 1fr; }
+  .room:is([data-ph="handover"], [data-ph="signed"]) .room-grid { grid-template-columns: 1fr; grid-template-areas: "panel" "view" "state"; }
+}
+@media (max-width: 64rem) and (min-width: 40.01rem) {
+  .room:is([data-ph="handover"], [data-ph="signed"]) .room-grid { grid-template-columns: 1fr; grid-template-areas: "panel" "view" "state"; }
+}
+.panel[data-ph="shift"][data-checking] #panel-body { order: 1; margin-top: .4rem; }
+.panel[data-ph="shift"][data-checking] #choices { order: 2; margin-top: 1rem; }

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Authority · Explore · Soundings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/product.css">
+<link rel="stylesheet" href="/shared/et.css">
+<link rel="stylesheet" href="/explore/explore.css">
+</head>
+<body data-page="authority">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="mark" href="/">Soundings <span class="mark-sub">Engineering trust in AI</span></a>
+  <nav aria-label="Soundings">
+    <ul>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/explore/" aria-current="page">Explore</a></li>
+      <li><a href="/play/">Play</a></li>
+      <li><a href="/assurance/">Assurance</a></li>
+      <li><a href="/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+  <p class="disclosure">Everything here is invented: the firm, its funds, its rules and every figure. A teaching piece, not guidance or assurance.</p>
+</header>
+<nav class="places" aria-label="Places in Explore">
+  <ul>
+    <li><a href="/explore/evaluate/">Evaluate</a></li>
+    <li><span class="later">Constrain <small>later</small></span></li>
+    <li><span class="later">Verify <small>later</small></span></li>
+    <li><span class="later">Oversee <small>later</small></span></li>
+    <li><span class="later">Observe <small>later</small></span></li>
+    <li><span class="later">Contain &amp; recover <small>later</small></span></li>
+    <li><a href="/explore/authority/" class="authority" aria-current="page">Authority</a></li>
+  </ul>
+</nav>
+<main id="main" class="place wrap">
+  <div class="place-head">
+    <div>
+      <p class="plaque">Authority &middot; <span data-fill="authority:sre"></span></p>
+      <h1 data-fill="authority:question"></h1>
+    </div>
+    <svg class="mini" data-mini="authority" id="mini-authority"></svg>
+  </div>
+  <p class="lead" data-fill="authority:aim"></p>
+
+  <section class="stage auth-stage" aria-labelledby="au-exp">
+    <h2 id="au-exp" class="step-title"><span class="plaque">1 &middot; Experience</span> A permit that has to be sustained</h2>
+    <div class="auth-grid">
+      <figure class="auth-view"><svg id="auth-view"></svg></figure>
+      <div class="card permit-card" id="permit-card" data-state="in_force">
+        <p class="plaque">Permit to answer without a person</p>
+        <p class="permit-word" id="permit-status"></p>
+        <p id="permit-who"></p>
+        <p class="muted" id="permit-conditions"></p>
+        <p class="muted" id="permit-evidence"></p>
+        <p class="muted" id="permit-decision"></p>
+        <p id="permit-next"></p>
+        <div class="row" id="auth-actions"></div>
+        <p id="auth-said" class="live said" aria-live="polite"></p>
+        <div id="auth-env" class="notice" hidden>
+          <p id="permit-env-three"></p><p id="permit-env-new"></p><p id="permit-env-full"></p><p><strong id="permit-env-note"></strong></p>
+        </div>
+      </div>
+    </div>
+    <ol class="chain" id="auth-chain" aria-label="From a signal to a decision"></ol>
+  </section>
+
+  <section class="understand" aria-labelledby="au-und">
+    <h2 id="au-und" class="step-title"><span class="plaque">2 &middot; Understand</span> The six groups serve one decision</h2>
+    <ul class="roles" id="auth-roles"></ul>
+    <p class="lead" data-fill="authority:decision"></p>
+    <div class="strip">
+      <div><p class="plaque">Never</p><p data-fill="envelope:boundary"></p></div>
+      <div><p class="plaque">Target</p><p data-fill="envelope:target"></p><p class="limit">Where the SRE comparison stops: <span data-fill="figure:target"></span> is a threshold on a test. A live error budget would need a measure of live answers, a window and exclusions, which this picture does not model. A prohibited answer is never inside any budget.</p></div>
+      <div><p class="plaque">Evidence</p><p data-fill="envelope:evidence"></p></div>
+      <div><p class="plaque">Who decides</p><p data-fill="envelope:owner"></p></div>
+    </div>
+  </section>
+
+  <section class="apply" aria-labelledby="au-app">
+    <h2 id="au-app" class="step-title"><span class="plaque">3 &middot; Apply</span> For any AI you would let act alone, write down</h2>
+    <ol class="ask">
+      <li>Who decides, by role, and who may restore after a suspension?</li>
+      <li>On what evidence, of what kind, and since which change?</li>
+      <li>Within what bounds, and what is never allowed whoever signs?</li>
+      <li>What suspends it by rule, without waiting for a person?</li>
+      <li>Where is each grant, suspension and restore recorded?</li>
+    </ol>
+    <div class="onward">
+      <a class="btn primary" href="/play/">Play: take this decision, then stand the shift</a>
+      <a class="btn" href="/explore/authority/notes/">Bench notes: the permit&rsquo;s rules</a>
+      <a class="btn" href="/explore/evaluate/">Evaluate: where the evidence comes from</a>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>Soundings. Explore, first slice: part of the Soundings preview. Every figure on this page is computed in your browser from the teaching models; none measures anything real.</p>
+</footer>
+<script src="/models/control-model.js"></script>
+<script src="/models/central-model.js"></script>
+<script src="/models/gate-model.js"></script>
+<script src="/models/permit-model.js"></script>
+<script src="/shared/operating-view.js"></script>
+<script src="/explore/explore.js"></script>
+</body>
+</html>

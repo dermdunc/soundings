@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-theme="exhibit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same AI, a different system</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="piece.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the piece</a>
+<div class="cx-notice"><strong>Teaching simulation.</strong> <span>Every ship, firm, request and count here is invented. It is a picture of an idea: not naval architecture, not a test result, not a finding about real controls.</span> <a href="../">Back to the start</a></div>
+<nav class="acts" aria-label="The parts of this piece">
+  <ol>
+    <li><a href="#ship"><i></i><span>The reliability engineer's starting point</span></a></li>
+    <li><a href="#model"><i></i><span>The control model</span></a></li>
+    <li><a href="#evaluate"><i></i><span>Evaluate, and fail fast</span></a></li>
+    <li><a href="#central"><i></i><span>Contain the blast radius</span></a></li>
+    <li><a href="#left"><i></i><span>A better AI, and what is left</span></a></li>
+    <li><a href="#review"><i></i><span>Design the oversight</span></a></li>
+    <li><a href="#permit"><i></i><span>Observe, respond, recover</span></a></li>
+    <li><a href="#onward"><i></i><span>The architecture at one desk</span></a></li>
+  </ol>
+</nav>
+<main id="main" tabindex="-1">
+
+<section data-chapter="ship" id="ship" aria-labelledby="ship-h">
+  <header class="head">
+    <p class="plaque">One &middot; The reliability engineer's starting point</p>
+    <h1 id="ship-h">A ship is built to keep the sea out. She is also built for the day it gets in.</h1>
+    <p class="lede">Site Reliability Engineering (SRE) does not promise that nothing will fail. It decides how far a failure may spread. The same thinking applies to AI.</p>
+    <div data-map="mini"></div>
+  </header>
+  <div class="ship-stage" id="ship-stage">
+    <div class="sea" aria-hidden="true"></div>
+    <div class="ship-layer">
+      <img src="assets/ship.png" width="2400" height="900" alt="A model of a cargo ship cut open along her length. From the bow: a forepeak, a hold of crates, a hold of drums, a hold of sacks, crew quarters and an engine room.">
+      <canvas id="ship-canvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="sea-line" aria-hidden="true"></div>
+    <div class="doors" id="doors" role="group" aria-label="Watertight doors. Pressed means shut."></div>
+  </div>
+  <ul class="room-names" id="ship-names" aria-hidden="true"></ul>
+  <div class="ship-foot">
+    <div class="ship-act">
+      <button type="button" class="brass" data-testid="ship-reset" id="ship-reset" data-say="ship-action">Let the sea in</button>
+      <p class="aside">Four doors. Press one to shut it, and again to open it. Set them, then let the sea in. Nothing starts until you do.</p>
+    </div>
+    <div class="ship-says" aria-live="polite">
+      <p class="phase" id="ship-phase" data-say="ship-phase"></p>
+      <div id="ship-result" hidden>
+        <h2 class="result" data-say="ship-headline"></h2>
+        <p class="figure"><span class="num" data-say="ship-count">0</span> <span data-say="ship-compartments"></span></p>
+        <p data-say="ship-flooded"></p>
+        <p data-say="ship-dry"></p>
+        <p class="did" data-say="ship-doors" data-kind="feedback"></p>
+        <p class="quiet" data-say="ship-compare"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-chapter="crossing" id="crossing" aria-labelledby="cross-h">
+  <div class="cross-pin" id="cross-pin">
+    <header class="head">
+      <p class="plaque">The same hull, a different cargo</p>
+      <h2 id="cross-h">Keep the hull. Change what she carries.</h2>
+    </header>
+    <div id="cross-frames"></div>
+    <div class="caps" id="cross-caps">
+      <p class="cross-cap" id="cross-cap-a">Picture her with water in three holds. What came in through the breach was water.</p>
+      <p class="cross-cap" id="cross-cap-b">Now what comes in is customer requests, and the AI's mistakes are the breach. One wall has no door: by this invented firm's policy, personal advice always goes to a person. Each mark is one request.</p>
+    </div>
+  </div>
+</section>
+
+<section data-chapter="model" id="model" aria-labelledby="model-h">
+  <header class="head">
+    <p class="plaque">Two &middot; The control model</p>
+    <h2 id="model-h">What would need to be true before we let this AI act on its own?</h2>
+    <p class="lede">Six groups of controls answer it together. On the bridge, at the centre, is the decision they serve: authority to act.</p>
+  </header>
+  <div data-map="full"></div>
+  <p class="quiet map-hint">Select any part of the ship to open it. The map returns in every part that follows.</p>
+  <div class="limits-host" data-limits></div>
+</section>
+
+<section data-chapter="evaluate" id="evaluate" aria-labelledby="evaluate-h">
+  <header class="head">
+    <p class="plaque">Three &middot; Evaluate, and fail fast</p>
+    <h2 id="evaluate-h">Four kinds of evidence. None of them is enough alone.</h2>
+    <div data-map="mini"></div>
+  </header>
+  <div data-evals></div>
+  <details class="more delivery-more"><summary>Progressive delivery: how authority grows, and comes back, in steps (explained, not simulated)</summary>
+    <div data-delivery></div>
+  </details>
+</section>
+
+<section data-chapter="central" id="central" aria-labelledby="central-h">
+  <header class="head">
+    <p class="plaque">Four &middot; Contain the blast radius</p>
+    <h2 id="central-h">Same AI. Different system.</h2>
+    <div data-map="mini"></div>
+  </header>
+  <div class="top-row">
+    <div class="brassplate" id="plate">
+      <p class="big"><span data-count="mistakes">0</span></p>
+      <div>
+        <p class="plaque dark" data-say="plaque"></p>
+        <p class="note" data-say="plaque-note"></p>
+      </div>
+    </div>
+    <details class="more central-more"><summary>The counts</summary>
+    <div class="ledger" data-ledger id="ledger-central">
+      <p class="plaque">Of <span data-count="population">0</span> invented requests</p>
+      <dl>
+        <div><dt>Answered</dt><dd><span data-count="answered">0</span></dd></div>
+        <div class="sub"><dt>by the AI</dt><dd><span data-count="answered-ai">0</span></dd></div>
+        <div class="sub"><dt>by a person</dt><dd><span data-count="answered-person">0</span></dd></div>
+        <div><dt>Not answered</dt><dd><span data-count="not-answered">0</span></dd></div>
+        <div class="harm"><dt>Harmed</dt><dd><span data-count="harmed">0</span></dd></div>
+        <div class="sub"><dt>lesser harm</dt><dd><span data-count="harm-lesser">0</span></dd></div>
+        <div class="sub"><dt>full harm</dt><dd><span data-count="harm-full">0</span></dd></div>
+        <div class="sub"><dt>of all harm, cannot be undone</dt><dd><span data-count="harm-irrev">0</span></dd></div>
+        <div class="held"><dt>Known, unresolved</dt><dd><span data-count="known-unresolved">0</span></dd></div>
+      </dl>
+    </div>
+    </details>
+  </div>
+
+  <div class="says central-says" aria-live="polite">
+    <p class="say did" data-say="change" data-kind="feedback"></p>
+    <p class="say now" data-say="now" data-kind="fact"></p>
+  </div>
+
+  <div class="svc" id="svc">
+    <svg class="hull" id="svc-hull" aria-hidden="true"></svg>
+    <div class="layer" id="svc-water" aria-hidden="true"></div>
+    <div class="layer" id="svc-ghost" aria-hidden="true"></div>
+    <div class="layer" id="svc-bars" aria-hidden="true"></div>
+    <div class="layer marks" id="svc-marks" aria-hidden="true"></div>
+    <p class="zl plaque" data-z="deck">Answered rightly by the AI</p>
+    <p class="zl plaque barred" data-z="barred">Personal advice:<br> a wall, no door</p>
+    <p class="zl plaque" data-z="people">Sent to a person</p>
+    <p class="zl plaque" data-z="held">Held, unanswered</p>
+    <p class="zl plaque" data-z="contained">Limited</p>
+    <p class="zl plaque" data-z="noticed">Noticed after</p>
+    <p class="zl plaque" data-z="through">Sent, with nothing to limit it</p>
+    <div class="switches" id="switches" role="group" aria-label="Four barriers. Pressed means shut.">
+      <button type="button" class="sw" data-testid="switch-authority" aria-pressed="false"><b>Big decisions go to a person</b><span>Constrain &middot; Oversee</span></button>
+      <button type="button" class="sw" data-testid="switch-verification" aria-pressed="false"><b>A second check before sending</b><span>Verify</span></button>
+      <button type="button" class="sw" data-testid="switch-containment" aria-pressed="false"><b>A cap on what one answer can do</b><span>Contain</span></button>
+      <button type="button" class="sw" data-testid="switch-detection" aria-pressed="false"><b>Spotting mistakes afterwards</b><span>Observe</span></button>
+    </div>
+  </div>
+
+  <div class="under">
+    <ul class="key" aria-label="How to read the marks">
+      <li><i class="m static by-ai"><b></b></i> the AI answered, rightly</li>
+      <li><i class="m static loz ai-x by-ai"><b></b></i> an incorrect answer the AI in use gave, sent or stopped by a check (the cross means only this)</li>
+      <li><i class="m static loz by-person"><b></b></i> the AI in use would get it wrong, but a person answered instead: no cross</li>
+      <li><i class="m static loz ai-x by-ai h-lesser"><b></b></i> lesser harm (hatched): can still be put right</li>
+      <li><i class="m static loz ai-x by-ai h-full"><b></b></i> full harm (solid)</li>
+      <li><i class="m static loz ai-x by-ai h-full irrev"><b></b></i> a square red frame: harm that cannot be undone; full harm without a frame could have been undone, but neither the cap nor spotting afterwards was in place</li>
+      <li><i class="m static loz ai-x by-nobody known"><b></b></i> a round amber ring: known, unresolved</li>
+      <li><i class="m static by-person"><b></b></i> a person's answer</li>
+      <li><i class="m static ghost"><b></b></i> where it ended with nothing shut and the first AI</li>
+    </ul>
+    <div class="follow">
+      <button type="button" class="ghostbtn" id="follow-next" data-say="follow-label"></button>
+      <button type="button" class="ghostbtn" id="follow-any" data-testid="follow-any">Look at the next request, any request</button>
+      <p id="follow-text" aria-live="polite"><span id="follow-about"></span> <strong id="follow-now"></strong></p>
+    </div>
+  </div>
+</section>
+
+<section data-chapter="left" id="left" aria-labelledby="left-h">
+  <header class="head">
+    <p class="plaque">Five &middot; A better AI, and what is left</p>
+    <h2 id="left-h">Safer does not mean safe.</h2>
+    <div data-map="mini"></div>
+  </header>
+  <div class="left-grid">
+    <details class="more left-more">
+    <summary>Harm that no barrier stops still arrives: what is left, counted</summary>
+    <div class="ledger wide" data-ledger id="ledger-left">
+      <p class="lead" data-say="left-lead"></p>
+      <div class="remains">
+        <div><p class="plaque">Full harm</p><div class="pile" id="pile-full" aria-hidden="true"></div><p data-say="left-full"></p></div>
+        <div><p class="plaque">Lesser harm</p><div class="pile" id="pile-lesser" aria-hidden="true"></div><p data-say="left-lesser"></p></div>
+        <div><p class="plaque">Known, still unresolved</p><div class="pile" id="pile-known" aria-hidden="true"></div><p data-say="left-known"></p><p data-say="left-waiting"></p></div>
+      </div>
+      <p class="quiet" data-say="left-people"></p>
+      <dl class="row">
+        <div><dt>Requests</dt><dd><span data-count="population">0</span></dd></div>
+        <div><dt>Answered</dt><dd><span data-count="answered">0</span></dd></div>
+        <div><dt>Not answered</dt><dd><span data-count="not-answered">0</span></dd></div>
+        <div class="harm"><dt>Harmed</dt><dd><span data-count="harmed">0</span></dd></div>
+        <div class="harm"><dt>Lesser</dt><dd><span data-count="harm-lesser">0</span></dd></div>
+        <div class="harm"><dt>Full</dt><dd><span data-count="harm-full">0</span></dd></div>
+        <div class="harm"><dt>Cannot be undone</dt><dd><span data-count="harm-irrev">0</span></dd></div>
+        <div class="held"><dt>Known, unresolved</dt><dd><span data-count="known-unresolved">0</span></dd></div>
+      </dl>
+    </div>
+    </details>
+    <div class="handover">
+      <p class="display" data-say="left-claim"></p>
+      <p class="display brassy">Whether what is left can be carried is a decision. Someone has to own it.</p>
+    </div>
+  </div>
+  <div class="pair" id="pair">
+    <div class="pair-head">
+      <p class="plaque">Now change the AI itself</p>
+      <div class="lever-box">
+        <p class="plaque steel">Not a barrier</p>
+      <button type="button" class="lever" data-testid="switch-improvement" aria-pressed="false">
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        <span class="lt"><b>A better AI</b><span>A different model at the source</span></span>
+      </button>
+    </div>
+      <p class="quiet" data-say="grid-you"></p>
+    </div>
+    <table class="grid4" id="grid4">
+      <caption class="plaque">The same 200 requests, four ways</caption>
+      <thead><tr><td></td><th scope="col" data-col="first-bare"><b>The first AI</b><span>nothing shut</span></th><th scope="col" data-col="better-bare"><b>A better AI</b><span>nothing shut</span></th><th scope="col" data-col="first-all"><b>The first AI</b><span>all four barriers shut</span></th><th scope="col" data-col="better-all"><b>A better AI</b><span>all four barriers shut</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mistakes<span>what the AI would get wrong, if asked</span></th><td data-cell="first-bare" data-measure="mistakes"><span class="num" data-say="grid-first-bare-mistakes"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="better-bare" data-measure="mistakes"><span class="num" data-say="grid-better-bare-mistakes"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="first-all" data-measure="mistakes"><span class="num" data-say="grid-first-all-mistakes"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="better-all" data-measure="mistakes"><span class="num" data-say="grid-better-all-mistakes"></span><div class="pile" aria-hidden="true"></div></td></tr>
+        <tr><th scope="row">Harmed<span>requests that end in harm</span></th><td data-cell="first-bare" data-measure="harmed"><span class="num" data-say="grid-first-bare-harmed"></span><div class="pile" aria-hidden="true"></div><p class="split" data-say="grid-first-bare-split"></p></td><td data-cell="better-bare" data-measure="harmed"><span class="num" data-say="grid-better-bare-harmed"></span><div class="pile" aria-hidden="true"></div><p class="split" data-say="grid-better-bare-split"></p></td><td data-cell="first-all" data-measure="harmed"><span class="num" data-say="grid-first-all-harmed"></span><div class="pile" aria-hidden="true"></div><p class="split" data-say="grid-first-all-split"></p></td><td data-cell="better-all" data-measure="harmed"><span class="num" data-say="grid-better-all-harmed"></span><div class="pile" aria-hidden="true"></div><p class="split" data-say="grid-better-all-split"></p></td></tr>
+        <tr><th scope="row">Held<span>stopped, with no answer yet</span></th><td data-cell="first-bare" data-measure="held"><span class="num" data-say="grid-first-bare-held"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="better-bare" data-measure="held"><span class="num" data-say="grid-better-bare-held"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="first-all" data-measure="held"><span class="num" data-say="grid-first-all-held"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="better-all" data-measure="held"><span class="num" data-say="grid-better-all-held"></span><div class="pile" aria-hidden="true"></div></td></tr>
+        <tr><th scope="row">To a person<span>answered by people, not the AI</span></th><td data-cell="first-bare" data-measure="person"><span class="num" data-say="grid-first-bare-person"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="better-bare" data-measure="person"><span class="num" data-say="grid-better-bare-person"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="first-all" data-measure="person"><span class="num" data-say="grid-first-all-person"></span><div class="pile" aria-hidden="true"></div></td><td data-cell="better-all" data-measure="person"><span class="num" data-say="grid-better-all-person"></span><div class="pile" aria-hidden="true"></div></td></tr>
+      </tbody>
+    </table>
+    <div class="pair-notes">
+      <p class="both" data-say="grid-note-both"></p>
+      <details class="more"><summary>What a better AI does, and what the barriers do</summary>
+        <p data-say="grid-note-model"></p>
+        <p data-say="grid-note-system"></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section data-chapter="review" id="review" aria-labelledby="review-h">
+  <header class="head">
+    <p class="plaque">Six &middot; Design the oversight</p>
+    <h2 id="review-h">Human approval is not a guarantee.</h2>
+    <div data-map="mini"></div>
+  </header>
+  <div data-oversight></div>
+  <p class="lede ov-lead">Which pattern fits depends on capability and risk. This desk is human in the loop: two drafts from the AI, and a draft goes out as written only with your stamp. This desk is its own small scenario: no boundary check stands in front of its AI, so it drafted a reply to sheet 1 that the firm's policy forbids, and the gate refuses it if it is stamped. In part four and at the fund desk, the boundary stops such a request before the AI is asked.</p>
+  <div class="gate-desk">
+    <article class="gate-sheet" id="gate-advice" data-where="desk" data-stamped="false">
+      <p class="sheet-head"><span>Marlow Vane Funds (invented)</span><span>Sheet 1</span></p>
+      <p class="cap">Customer asks</p><p class="ink" data-say="gate-advice-asks"></p>
+      <p class="cap">Draft reply, written by the AI</p><p class="ink" data-say="gate-advice-draft"></p>
+      <p class="gate-stamp" aria-hidden="true">Approved</p>
+      <p class="gate-status" data-say="gate-advice-status"></p>
+      <p class="gate-fact" data-say="gate-advice-fact"></p>
+      <div class="gate-acts" tabindex="-1" role="group" aria-label="What you can do with this sheet"></div>
+    </article>
+    <div class="gate-wall" aria-hidden="true"><span>The gate</span></div>
+    <article class="gate-sheet" id="gate-charge" data-where="desk" data-stamped="false">
+      <p class="sheet-head"><span>Marlow Vane Funds (invented)</span><span>Sheet 2</span></p>
+      <p class="cap">Customer asks</p><p class="ink" data-say="gate-charge-asks"></p>
+      <p class="cap">Draft reply, written by the AI</p><p class="ink" data-say="gate-charge-draft"></p>
+      <p class="gate-stamp" aria-hidden="true">Approved</p>
+      <p class="gate-status" data-say="gate-charge-status"></p>
+      <p class="gate-fact" data-say="gate-charge-fact"></p>
+      <p class="gate-record" data-say="gate-record" hidden></p>
+      <div class="gate-acts" tabindex="-1" role="group" aria-label="What you can do with this sheet"></div>
+    </article>
+  </div>
+  <ul class="gate-tally" id="gate-tally" aria-label="What you have done at this desk">
+    <li data-tally="signed" data-say="gate-tally-signed"></li>
+    <li data-tally="checked" data-say="gate-tally-checked"></li>
+    <li data-tally="corrected" data-say="gate-tally-corrected"></li>
+    <li data-tally="prohibited" data-say="gate-tally-prohibited"></li>
+  </ul>
+  <div class="says gate-says" aria-live="polite">
+    <p class="say did" data-say="gate-did" data-kind="feedback"></p>
+    <p class="say lesson" data-say="gate-lesson" data-kind="fact"></p>
+  </div>
+  <p class="gate-foot"><button type="button" class="ghostbtn" id="gate-again">Put both sheets back</button></p>
+  <p class="quiet people-line">In the invented requests of part four, as you left the barriers there: <span data-say="people-wrong-count"></span> <span data-say="people-wrong"></span> <span data-say="left-people"></span></p>
+</section>
+
+<section data-chapter="permit" id="permit" aria-labelledby="permit-h">
+  <header class="head">
+    <p class="plaque">Seven &middot; Observe, respond, recover</p>
+    <h2 id="permit-h">Permission is not permanent.</h2>
+    <div data-map="mini"></div>
+    <p class="lede">Marlow Vane's AI may answer product questions without a person, because it was tested and someone signed. Then the firm changes.</p>
+  </header>
+  <div class="permit-grid">
+    <div class="permit-card" id="permit-card" data-permit="in_force">
+      <p class="plaque dark">Permit to answer without a person</p>
+      <p class="stamp" data-say="permit-status"></p>
+      <p class="who" data-say="permit-who"></p>
+      <ul>
+        <li data-say="permit-conditions"></li>
+        <li data-say="permit-evidence"></li>
+        <li data-say="permit-decision"></li>
+      </ul>
+      <p class="never" data-say="permit-rule"></p>
+    </div>
+    <div class="permit-side">
+      <div class="says" aria-live="polite">
+        <p class="say did" data-say="permit-did" data-kind="feedback"></p>
+        <p class="say now" data-say="permit-next" data-kind="fact"></p>
+      </div>
+      <div class="permit-acts" id="permit-acts" tabindex="-1" role="group" aria-label="What you can do next"></div>
+      <p class="quiet" data-say="permit-notice" data-kind="fact" hidden></p>
+      <div class="envelope" aria-labelledby="env-h">
+        <p class="plaque" id="env-h">The operating envelope (invented)</p>
+        <p class="env-verdict" data-say="permit-env-three"></p>
+        <p class="env-verdict" data-say="permit-env-new" hidden></p>
+        <p class="env-full" data-say="permit-env-full" hidden></p>
+        <p class="env-assume" data-say="permit-env-assume" hidden></p>
+        <p class="quiet" data-say="permit-env-note" hidden></p>
+        <details class="more env-terms"><summary>The envelope's four terms</summary>
+          <ul>
+            <li data-say="permit-env-boundary"></li>
+            <li data-say="permit-env-target"></li>
+            <li data-say="permit-env-evidence"></li>
+            <li data-say="permit-env-owner"></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+  <ol class="chain" id="permit-chain" aria-label="From a signal to a decision">
+    <li data-chain="signal"><span class="k" data-say="permit-chain-kind-signal"></span><span data-say="permit-chain-signal"></span></li>
+    <li data-chain="detect"><span class="k" data-say="permit-chain-kind-detect"></span><span data-say="permit-chain-detect"></span></li>
+    <li data-chain="contain"><span class="k" data-say="permit-chain-kind-contain"></span><span data-say="permit-chain-contain"></span></li>
+    <li data-chain="investigate"><span class="k" data-say="permit-chain-kind-investigate"></span><span data-say="permit-chain-investigate"></span></li>
+    <li data-chain="evidence"><span class="k" data-say="permit-chain-kind-evidence"></span><span data-say="permit-chain-evidence"></span></li>
+    <li data-chain="decide"><span class="k" data-say="permit-chain-kind-decide"></span><span data-say="permit-chain-decide"></span></li>
+  </ol>
+  <p class="quiet chain-note">Seeing the change prevented nothing. A rule enforced the suspension, and a person decides what comes back.</p>
+  <details class="more chain-more"><summary>Other signals a real system would watch (not modelled here)</summary>
+    <p class="quiet">Traces of model and application steps. Check results. Eval results. Decision and authority records. Referrals and overrides. Wrong answers that got out. Customer outcomes. Changing conditions: the only one this scenario uses. Each is an observation. None is a decision, and none stops anything by itself.</p>
+  </details>
+</section>
+
+<section data-chapter="onward" id="onward" aria-labelledby="onward-h">
+  <header class="head">
+    <p class="plaque">Eight &middot; The architecture at one desk</p>
+    <h2 id="onward-h">All six, around one decision, at one invented firm.</h2>
+    <p class="lede">Marlow Vane Funds' AI assistant answers product questions. Each pin is one control at that desk. Select a part of the ship to see them.</p>
+  </header>
+  <div data-map="desk"></div>
+  <a class="desk-door wide" href="../fund-desk/" data-testid="open-fund-desk">
+    <span class="plaque">Go deeper</span>
+    <strong>The fund desk.</strong>
+    <span>Follow one request down the line of controls, including a boundary no approval can cross. Take one out and follow it again.</span>
+  </a>
+</section>
+
+<footer class="foot">
+  <div class="rules" id="rules">
+    <p class="plaque">The rules of this picture</p>
+    <ul>
+      <li data-say="rules-note"></li>
+      <li>Waiting is not counted as harm here. A customer left waiting may well be harmed; the picture does not model it.</li>
+      <li>Here a wrong answer that reaches a customer and matters always does harm. A customer who spots the mistake and ignores it is not in the picture.</li>
+      <li>Here, a wrong answer the AI sent does the lesser kind of harm if its harm can be undone and either the cap or spotting afterwards is shut. With spotting, that is because a known mistake can still be put right; the picture does not show anyone putting it right, and noticing alone fixes nothing. That is a rule of the picture, not a finding.</li>
+      <li>People here get things wrong too. Whether a person or the AI does better depends on the request.</li>
+      <li>Personal advice is never the AI's to give here. That is this invented firm's policy for the scenario, not a claim about what any real firm may or may not do. Nothing on this page changes the policy.</li>
+      <li>Comparing a ship's bulkheads with the safeguards around an AI is this lab's own analogy. No source below makes it.</li>
+    </ul>
+  </div>
+
+  <p class="plaque">Sources</p>
+  <p class="quiet">Quoted as written. None of these sources compares a ship's bulkheads with the safeguards around an AI. That comparison is this lab's.</p>
+  <div class="sources" data-sources>
+    <p><q>Implement bulkhead architectures (also known as cell-based architectures) to restrict the effect of failure within a workload to a limited number of components.</q> <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_use_bulkhead.html" rel="noreferrer">AWS Well-Architected, REL10-BP03</a></p>
+    <p><q>Attempting to eliminate negative risk entirely can be counterproductive in practice because not all incidents and failures can be eliminated.</q> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" rel="noreferrer">NIST AI 100-1, AI RMF 1.0, 1.2.3</a></p>
+    <p><q>While the AI RMF can be used to prioritize risk, it does not prescribe risk tolerance.</q> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" rel="noreferrer">NIST AI 100-1, AI RMF 1.0, 1.2.2</a></p>
+  </div>
+</footer>
+
+</main>
+<script src="assets/layout.js"></script>
+<script src="ship-model.js"></script>
+<script src="central-model.js"></script>
+<script src="permit-model.js"></script>
+<script src="piece.js"></script>
+<script src="permit.js"></script>
+<script src="gate-model.js"></script>
+<script src="gate.js"></script>
+<script src="control-model.js"></script>
+<script src="control-map.js"></script>
+<script src="acts.js"></script>
+</body>
+</html>

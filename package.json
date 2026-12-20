@@ -1,0 +1,11 @@
+{
+  "name": "soundings",
+  "private": true,
+  "description": "Soundings: engineering trust in AI. Interactive teaching pieces; everything in them is invented. Alpha.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build-launch.mjs --out dist",
+    "serve": "node scripts/serve-site.mjs 4440 --root dist"
+  }
+}
